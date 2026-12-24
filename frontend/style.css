@@ -1,0 +1,839 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fa;
+    color: #1e293b;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =================================
+   2. LOGIN PAGE
+================================= */
+
+.login-page {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* LEFT SIDE */
+
+.login-left {
+    width: 50%;
+    background: linear-gradient(135deg, #14243a, #263f5c);
+    color: white;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand-icon {
+    background: #d6aa5c;
+    color: #17263c;
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.brand h2 {
+    font-size: 22px;
+    line-height: 1.4;
+}
+
+.welcome-text h1 {
+    font-size: 40px;
+    margin: 20px 0;
+    line-height: 1.3;
+}
+
+.welcome-text p {
+    color: #d4dce8;
+    line-height: 1.7;
+    max-width: 430px;
+}
+
+.welcome-text .small-title {
+    color: #e5b96d;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.copyright {
+    color: #b8c3d1;
+    font-size: 13px;
+}
+
+
+/* RIGHT SIDE */
+
+.login-right {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background: #f8fafc;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+}
+
+.login-box h2 {
+    font-size: 29px;
+    color: #172b46;
+}
+
+.subtitle {
+    color: #7b8798;
+    margin: 10px 0 25px;
+}
+
+
+/* =================================
+   3. LOGIN ROLE BUTTONS
+================================= */
+
+.role-selection {
+    display: flex;
+    background: #eef1f6;
+    padding: 5px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.role-btn {
+    width: 50%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #526176;
+    background: transparent;
+}
+
+.role-btn.active {
+    background: #172b46;
+    color: white;
+}
+
+
+/* =================================
+   4. INPUT FIELDS
+================================= */
+
+.login-box label,
+.forgot-box label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.login-box input:not([type="checkbox"]),
+.forgot-box input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8dee8;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.login-box input:focus,
+.forgot-box input:focus {
+    border-color: #d6aa5c;
+}
+
+
+/* =================================
+   5. LOGIN OPTIONS
+================================= */
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 18px 0;
+    font-size: 12px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.remember input {
+    width: auto;
+}
+
+.login-options a,
+.forgot-box a {
+    color: #b17c2e;
+    text-decoration: none;
+}
+
+
+/* =================================
+   6. BUTTONS
+================================= */
+
+.login-submit {
+    width: 100%;
+    background: #172b46;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.login-submit:hover {
+    background: #d6aa5c;
+    color: #172b46;
+}
+
+#message,
+#resetMessage {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+
+/* =================================
+   7. FORGOT PASSWORD
+================================= */
+
+.forgot-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #eef2f7;
+}
+
+.forgot-box {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+}
+
+.forgot-box h2 {
+    color: #172b46;
+    margin-bottom: 12px;
+}
+
+.forgot-box p {
+    color: #7b8798;
+    font-size: 14px;
+}
+
+
+/* =================================
+   8. DASHBOARD LAYOUT
+   Fixed sidebar; dashboard content scrolls
+================================= */
+
+.dashboard-page,
+.dashboard-container {
+    display: flex;
+    align-items: flex-start;
+    min-height: 100vh;
+    height: auto;
+    overflow: visible;
+}
+
+
+/* =================================
+   SIDEBAR NAVIGATION
+================================= */
+
+.sidebar {
+    width: 280px;
+    min-width: 280px;
+    height: 100vh;
+    min-height: 100vh;
+
+    background: #14243a;
+    color: #ffffff;
+    padding: 25px 15px 0;
+
+    display: flex;
+    flex-direction: column;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    border-right: 1px solid #263f5c;
+}
+
+
+/* SIDEBAR BRAND */
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px 30px;
+    flex-shrink: 0;
+}
+
+.sidebar-brand .brand-icon {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+
+    background: #d6aa5c;
+    color: #14243a;
+    border-radius: 9px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.sidebar-brand h3 {
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+
+/* SIDEBAR MENU */
+
+.sidebar-menu,
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    flex: 1;
+}
+
+.menu-item,
+.sidebar nav button {
+    width: 100%;
+    min-height: 52px;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 12px 18px;
+
+    background: transparent;
+    border: none;
+    border-radius: 9px;
+
+    color: #c5cfdb;
+    font-size: 17px;
+    font-weight: normal;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.menu-item i,
+.sidebar nav button i {
+    width: 24px;
+    min-width: 24px;
+    font-size: 20px;
+    text-align: center;
+}
+
+.menu-item:hover,
+.sidebar nav button:hover {
+    background: #263d59;
+    color: #ffffff;
+}
+
+.menu-item.active,
+.sidebar nav button.selected {
+    background: #263d59;
+    color: #ffffff;
+    border-left: 4px solid #e8ad45;
+    padding-left: 14px;
+}
+
+
+/* SIGN OUT */
+
+.sidebar-bottom {
+    width: calc(100% + 30px);
+    margin: auto -15px 0;
+    padding: 12px 15px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    flex-shrink: 0;
+}
+
+.logout-btn {
+    width: 100%;
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 10px 18px;
+
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+
+    color: #c5cfdb;
+    font-size: 17px;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.logout-btn i {
+    width: 24px;
+    min-width: 24px;
+    font-size: 20px;
+    text-align: center;
+}
+
+.logout-btn:hover {
+    background: #263d59;
+    color: #ffffff;
+}
+
+
+/* =================================
+   9. TOP NAVBAR
+   Scrolls with the dashboard content
+================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    width: calc(100% - 280px);
+    margin-left: 280px;
+    height: auto;
+    overflow: visible;
+}
+
+.topbar {
+    background: #ffffff;
+    padding: 20px 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+
+    position: static !important;
+    top: auto !important;
+    z-index: auto;
+}
+
+.topbar h2 {
+    color: #172b46;
+}
+
+.topbar p {
+    color: #8591a1;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: bold;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #d6aa5c;
+    color: #172b46;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* =================================
+   10. DASHBOARD CONTENT
+================================= */
+
+.content-area {
+    padding: 30px;
+}
+
+.content-area > h2 {
+    color: #172b46;
+    margin-bottom: 10px;
+}
+
+.content-area > p {
+    color: #7b8798;
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+    border-left: 4px solid #d6aa5c;
+}
+
+.stat-card p {
+    color: #78869a;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    color: #172b46;
+    margin: 15px 0;
+    font-size: 24px;
+}
+
+.stat-card small {
+    color: #9aa4b2;
+}
+
+.welcome-card {
+    background: white;
+    padding: 30px;
+    margin-top: 25px;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+.welcome-card h3 {
+    color: #172b46;
+    margin-bottom: 10px;
+}
+
+
+/* =================================
+   11. EMPLOYEE MANAGEMENT
+================================= */
+
+.employee-form {
+    background: white;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+    max-width: 750px;
+}
+
+.employee-form h3 {
+    color: #172b46;
+    margin-bottom: 20px;
+}
+
+.employee-form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.employee-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8dee8;
+    border-radius: 6px;
+    outline: none;
+}
+
+.employee-form input:focus {
+    border-color: #d6aa5c;
+}
+
+.employee-form button {
+    background: #172b46;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    margin-top: 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.employee-form button:hover {
+    background: #d6aa5c;
+    color: #172b46;
+}
+
+#employeeMessage {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+
+/* EMPLOYEE TABLE */
+
+.employee-table-wrapper {
+    overflow-x: auto;
+    margin-top: 30px;
+}
+
+.employee-table-wrapper h3 {
+    margin-bottom: 15px;
+    color: #172b46;
+}
+
+.employee-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 650px;
+}
+
+.employee-table th,
+.employee-table td {
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+    font-size: 13px;
+}
+
+.employee-table th {
+    background: #172b46;
+    color: white;
+}
+
+.employee-table td {
+    color: #334155;
+}
+
+.employee-table button {
+    background: #a63d3d;
+    color: white;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+/* =================================
+   12. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
+
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar {
+        width: 250px;
+        min-width: 250px;
+    }
+
+    .main-content {
+        width: calc(100% - 250px);
+        margin-left: 250px;
+    }
+
+    .login-left {
+        padding: 30px;
+    }
+
+    .welcome-text h1 {
+        font-size: 30px;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .login-page {
+        flex-direction: column;
+    }
+
+    .login-left,
+    .login-right {
+        width: 100%;
+    }
+
+    .login-left {
+        min-height: 300px;
+        padding: 25px;
+    }
+
+    .welcome-text h1 {
+        font-size: 27px;
+    }
+
+    .login-box {
+        padding: 25px;
+    }
+
+    /* Sidebar moves above content on small screens */
+
+    .dashboard-page,
+    .dashboard-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sidebar {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        height: auto;
+        padding-bottom: 0;
+        overflow: visible;
+    }
+
+    .sidebar-menu,
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .menu-item,
+    .sidebar nav button {
+        min-height: 48px;
+        font-size: 14px;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .menu-item i,
+    .sidebar nav button i {
+        font-size: 17px;
+    }
+
+    .sidebar-bottom {
+        margin: 15px -14px 0;
+    }
+
+    .logout-btn {
+        font-size: 14px;
+    }
+
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        padding: 15px;
+        align-items: flex-start;
+    }
+
+    .content-area {
+        padding: 15px;
+    }
+
+}
+
+
+@media (max-width: 400px) {
+
+    .sidebar-menu,
+    .sidebar nav {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-direction: column;
+    }
+
+}
+
+
+/* =================================
+   13. GLOBAL PAGE SCROLLING
+================================= */
+
+html,
+body {
+    min-height: 100%;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.dashboard-page,
+.dashboard-container,
+.main-content {
+    height: auto;
+    overflow: visible;
+}
+
+/* Keep the desktop sidebar fixed while the page content scrolls. */
+@media (min-width: 651px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+    }
+}

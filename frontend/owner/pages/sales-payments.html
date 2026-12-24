@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales & Payments | Dhaka Electric & Furniture</title>
+
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/sales-payments.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-couch"></i>
+            <div>
+                <h2>Dhaka Electric</h2>
+                <p>& Furniture</p>
+            </div>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="menu-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="new-sale.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>New Sale</span>
+            </a>
+
+            <a href="stock-management.html" class="menu-item">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Stock Management</span>
+            </a>
+
+            <a href="sales-payments.html" class="menu-item active">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                <span>Sales & Payments</span>
+            </a>
+
+            <a href="employees.html" class="menu-item">
+                <i class="fa-solid fa-users"></i>
+                <span>Employees</span>
+            </a>
+
+            <a href="branches.html" class="menu-item">
+                <i class="fa-solid fa-code-branch"></i>
+                <span>Branches</span>
+            </a>
+
+            <a href="approvals.html" class="menu-item">
+                <i class="fa-solid fa-percent"></i>
+                <span>Approvals</span>
+            </a>
+
+            <a href="reports.html" class="menu-item">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Reports</span>
+            </a>
+
+            <div class="menu-title">ACCOUNT</div>
+
+            <a href="profile.html" class="menu-item">
+                <i class="fa-solid fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="settings.html" class="menu-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <button class="logout-btn" id="logoutBtn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Sales & Payments</h2>
+                <p>Monitor sales transactions and customer payments.</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="profile-info">
+                    <div class="profile-avatar" id="userAvatar">U</div>
+                    <div>
+                        <h4 id="userName">User</h4>
+                        <p id="userRole">User</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- SUMMARY CARDS -->
+        <section class="sales-summary">
+
+            <div class="sales-stat-card blue">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div>
+                    <span>Total Sales</span>
+                    <h3 id="totalSales">৳ 0</h3>
+                    <small id="totalSalesCount">0 transactions</small>
+                </div>
+            </div>
+
+            <div class="sales-stat-card green">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-money-bill-wave"></i>
+                </div>
+                <div>
+                    <span>Cash Sales</span>
+                    <h3 id="cashSales">৳ 0</h3>
+                    <small id="cashSalesCount">0 transactions</small>
+                </div>
+            </div>
+
+            <div class="sales-stat-card purple">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <div>
+                    <span>EMI Sales</span>
+                    <h3 id="emiSales">৳ 0</h3>
+                    <small id="emiSalesCount">0 transactions</small>
+                </div>
+            </div>
+
+            <div class="sales-stat-card orange">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <div>
+                    <span>Payments Received</span>
+                    <h3 id="paymentsReceived">৳ 0</h3>
+                    <small id="paymentCount">0 payments</small>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- EMI OVERVIEW -->
+        <section class="emi-overview">
+
+            <div class="section-heading">
+                <div>
+                    <h3>EMI Overview</h3>
+                    <p>Track installment collections and outstanding balances.</p>
+                </div>
+
+                <i class="fa-solid fa-file-invoice-dollar"></i>
+            </div>
+
+            <div class="emi-overview-grid">
+
+                <div>
+                    <span>Total EMI Amount</span>
+                    <h3 id="emiTotalAmount">৳ 0</h3>
+                </div>
+
+                <div>
+                    <span>EMI Received</span>
+                    <h3 id="emiReceivedAmount">৳ 0</h3>
+                </div>
+
+                <div>
+                    <span>EMI Outstanding</span>
+                    <h3 id="emiOutstandingAmount">৳ 0</h3>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TRANSACTION HISTORY -->
+        <section class="sales-section">
+
+            <div class="sales-section-heading">
+                <div>
+                    <h3>Transaction History</h3>
+                    <p>View sales and EMI collection records.</p>
+                </div>
+
+                <button type="button" class="refresh-btn" id="refreshBtn">
+                    <i class="fa-solid fa-rotate"></i> Refresh
+                </button>
+            </div>
+
+            <!-- TABS -->
+            <div class="sales-tabs">
+
+                <button class="sales-tab active" data-filter="All">
+                    All Transactions
+                </button>
+
+                <button class="sales-tab" data-filter="Cash">
+                    Cash Sales
+                </button>
+
+                <button class="sales-tab" data-filter="EMI">
+                    EMI Sales
+                </button>
+
+                <button class="sales-tab" data-filter="Payment">
+                    Payments
+                </button>
+
+            </div>
+
+            <!-- SEARCH AND FILTER -->
+            <div class="sales-toolbar">
+
+                <div class="sales-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="text"
+                           id="salesSearch"
+                           placeholder="Search transaction, customer or employee">
+                </div>
+
+                <select id="branchFilter">
+                    <option value="">All Branches</option>
+                </select>
+
+            </div>
+
+            <!-- TABLE -->
+            <div class="sales-table-wrapper">
+
+                <table class="sales-table">
+
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Customer</th>
+                            <th>Branch</th>
+                            <th>Handled By</th>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="salesTableBody">
+                        <tr>
+                            <td colspan="9" class="empty-cell">
+                                Loading transactions...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="sales-footer">
+                <span id="recordCount">0 records</span>
+            </div>
+
+        </section>
+
+        <footer>© 2026 Dhaka Electric & Furniture Management System</footer>
+
+    </main>
+</div>
+
+<!-- TRANSACTION DETAILS MODAL -->
+<div class="sales-modal hidden" id="transactionModal">
+
+    <div class="sales-modal-box">
+
+        <div class="modal-heading">
+            <div>
+                <h3>Transaction Details</h3>
+                <p>Complete transaction information</p>
+            </div>
+
+            <button type="button"
+                    id="closeTransactionModal"
+                    class="modal-close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="transactionDetails"></div>
+
+        <div class="modal-actions">
+            <button type="button"
+                    class="refresh-btn"
+                    id="closeDetailsBtn">
+                Close
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- EMI COLLECTION MODAL -->
+<div class="sales-modal hidden" id="emiCollectionModal">
+
+    <div class="sales-modal-box">
+
+        <div class="modal-heading">
+            <div>
+                <h3>Collect EMI</h3>
+                <p>Select the installment month and collect payment.</p>
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="closeEmiModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- CUSTOMER INFORMATION -->
+        <div id="emiCustomerInfo"></div>
+
+        <form id="emiCollectionForm">
+
+            <!-- INSTALLMENT SELECT -->
+            <div class="form-group">
+                <label for="emiInstallmentSelect">
+                    Select Installment Month
+                </label>
+
+                <select id="emiInstallmentSelect" required>
+                    <option value="">Select installment</option>
+                </select>
+            </div>
+
+            <!-- INSTALLMENT INFORMATION -->
+            <div id="emiInstallmentInfo"></div>
+
+            <!-- PAYMENT AMOUNT -->
+            <div class="form-group">
+                <label for="emiPaymentAmount">
+                    Payment Amount (৳)
+                </label>
+
+                <input type="number"
+                       id="emiPaymentAmount"
+                       min="0.01"
+                       step="0.01"
+                       required
+                       disabled
+                       placeholder="Select an installment first">
+
+                <small>
+                    Payment cannot exceed the selected installment's remaining amount.
+                </small>
+            </div>
+
+            <!-- NOTES -->
+            <div class="form-group">
+                <label for="emiPaymentNotes">
+                    Notes (Optional)
+                </label>
+
+                <textarea id="emiPaymentNotes"
+                          rows="3"
+                          placeholder="Enter notes"></textarea>
+            </div>
+
+            <input type="hidden" id="emiSaleId">
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="refresh-btn"
+                        id="cancelEmiCollection">
+                    Cancel
+                </button>
+
+                <button type="submit"
+                        class="refresh-btn"
+                        id="submitEmiPayment"
+                        disabled>
+                    <i class="fa-solid fa-money-bill-wave"></i>
+                    Collect Payment
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<div id="salesToast" class="sales-toast"></div>
+
+<script src="../../shared/js/api.js"></script>
+<script src="../../shared/js/profile.js"></script>
+<script src="../js/sales-payments.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,610 @@
+/* =================================
+   1. GLOBAL DASHBOARD SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html,
+body {
+    width: 100%;
+}
+
+body {
+    background: #f4f6fa;
+    color: #263445;
+}
+
+
+/* =================================
+   2. DASHBOARD LAYOUT
+================================= */
+
+.dashboard-container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+    align-items: flex-start;
+    overflow: visible;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    width: auto;                 /* cancels style.css calc(100% - 280px) */
+    max-width: none;
+    padding: 25px 30px;
+    margin-left: 255px;          /* same as sidebar width */
+}
+
+
+/* =================================
+   3. SIDEBAR
+================================= */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: #14243a;
+    color: white;
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    z-index: 200;
+
+    scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px 15px;
+}
+
+.logo > i {
+    font-size: 30px;
+    color: #e8ad45;
+}
+
+.logo h2 {
+    font-size: 17px;
+}
+
+.logo p {
+    color: #b8c3d1;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #8999ac;
+    font-weight: bold;
+    margin: 10px 10px;
+    letter-spacing: 1px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 0 0 auto;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 0;
+    padding: 10px 14px;
+    text-decoration: none;
+    color: #c5cfdb;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: #263d59;
+    color: #ffffff;
+}
+
+.menu-item.active {
+    border-left: 4px solid #e8ad45;
+    padding-left: 10px;
+}
+
+.menu-item i {
+    width: 18px;
+    min-width: 18px;
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* =================================
+   4. LOGOUT BUTTON
+================================= */
+
+.logout-btn {
+    margin-top: auto;
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    color: #c5cfdb;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.logout-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    transition: 0.2s;
+}
+
+.logout-btn:hover {
+    background: #b02a37;
+}
+
+
+/* =================================
+   5. TOP NAVBAR
+================================= */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    position: sticky !important;   /* overrides style.css static !important */
+    top: 0 !important;
+    z-index: 100;
+    background: #f4f6fa;
+
+    margin: -25px -30px 30px;
+    padding: 15px 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.topbar h2 {
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.topbar p {
+    color: #7b8796;
+    font-size: 13px;
+    margin-top: 0;
+}
+
+.topbar-right,
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.notification-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #e2e7ed;
+    background: white;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #34465c;
+}
+
+.profile-avatar {
+    width: 40px;
+    height: 40px;
+    background: #e8ad45;
+    color: #14243a;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.profile-info h4 {
+    font-size: 13px;
+}
+
+.profile-info p {
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+
+/* =================================
+   6. SUMMARY CARDS
+================================= */
+
+.summary-section {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background: white;
+    padding: 22px 18px;
+    border-radius: 10px;
+    border: 1px solid #e9edf2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-info p {
+    color: #7b8796;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.card-info h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.card-info span {
+    color: #9aa4b1;
+    font-size: 11px;
+}
+
+.card-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.sales-card .card-icon {
+    background: #e7f0ff;
+    color: #3776cc;
+}
+
+.products-card .card-icon {
+    background: #e6f7ef;
+    color: #249765;
+}
+
+.employees-card .card-icon {
+    background: #f0eaff;
+    color: #8056c9;
+}
+
+.approval-card .card-icon {
+    background: #fff1df;
+    color: #d48a28;
+}
+
+
+/* =================================
+   7. COMMON DASHBOARD SECTIONS
+================================= */
+
+.dashboard-section {
+    background: white;
+    border: 1px solid #e9edf2;
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.section-heading p {
+    font-size: 12px;
+    color: #8994a2;
+}
+
+.section-heading a {
+    color: #bd8730;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+
+/* =================================
+   8. BRANCH SALES
+================================= */
+
+.branch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.branch-card {
+    padding: 20px;
+    border: 1px solid #e8edf3;
+    border-radius: 9px;
+}
+
+.branch-card h3 {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.branch-card h3 i {
+    color: #bd8730;
+    margin-right: 7px;
+}
+
+.branch-card > h2 {
+    font-size: 24px;
+    color: #1c3858;
+}
+
+.branch-card > p {
+    color: #8994a2;
+    font-size: 12px;
+    margin-top: 5px;
+    margin-bottom: 18px;
+}
+
+.branch-details {
+    border-top: 1px solid #edf0f4;
+    padding-top: 12px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 13px 5px;
+    font-size: 12px;
+}
+
+.branch-details span {
+    color: #7b8796;
+}
+
+.branch-details strong {
+    color: #34465c;
+}
+
+
+/* =================================
+   9. EMI CARDS
+================================= */
+
+.emi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.emi-card {
+    background: #f8f9fc;
+    padding: 18px;
+    border-radius: 8px;
+    border-left: 3px solid #d4a34c;
+}
+
+.emi-card p {
+    font-size: 12px;
+    color: #758293;
+    margin-bottom: 12px;
+}
+
+.emi-card h2 {
+    font-size: 22px;
+    color: #1c3858;
+    margin-bottom: 7px;
+}
+
+.emi-card span {
+    font-size: 10px;
+    color: #99a2ad;
+}
+
+
+/* =================================
+   10. EMPTY STATES
+================================= */
+
+.empty-state,
+.stock-empty,
+.alert-empty {
+    text-align: center;
+    padding: 35px 15px;
+    color: #8d98a6;
+}
+
+.empty-state i,
+.stock-empty i,
+.alert-empty i {
+    font-size: 32px;
+    color: #c1cbd6;
+    margin-bottom: 15px;
+}
+
+.empty-state h3,
+.stock-empty h3,
+.alert-empty h3 {
+    font-size: 15px;
+    color: #445469;
+    margin-bottom: 8px;
+}
+
+.empty-state p,
+.stock-empty p,
+.alert-empty p {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =================================
+   11. BOTTOM GRID
+================================= */
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.bottom-grid .dashboard-section {
+    margin-bottom: 0;
+}
+
+.bottom-grid .section-heading {
+    align-items: flex-start;
+}
+
+
+/* =================================
+   12. FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    padding: 25px 0 10px;
+    color: #9aa4b1;
+    font-size: 11px;
+}
+
+
+/* =================================
+   13. RESPONSIVE DESIGN
+   (mobile breakpoint is 650px to match style.css)
+================================= */
+
+@media (max-width: 1100px) {
+
+    .summary-section,
+    .emi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .main-content {
+        margin-left: 220px;      /* same as sidebar width */
+        width: auto;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .branch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* keep dashboard widths winning over style.css's 900px block */
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .main-content {
+        margin-left: 220px;
+        width: auto;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .dashboard-container {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        position: static;        /* normal block on top for mobile */
+        height: auto;
+        overflow: visible;
+    }
+
+    .sidebar-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .logout-btn {
+        margin-top: 20px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        max-width: none;
+        padding: 20px 15px;
+    }
+
+    .topbar {
+        margin: -20px -15px 20px;
+        padding: 15px;
+        align-items: flex-start;
+    }
+
+    .branch-grid,
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .summary-section,
+    .emi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        flex-direction: column;
+    }
+}

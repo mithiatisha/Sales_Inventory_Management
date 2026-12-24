@@ -1,0 +1,1745 @@
+
+/* ============================================================
+   DHAKA ELECTRIC & FURNITURE
+   EMPLOYEE NEW SALE - POS DESIGN
+
+   This CSS controls:
+   1. Branch information banner
+   2. Sales statistics
+   3. Product search and categories
+   4. Product cards
+   5. Customer information
+   6. Shopping cart
+   7. Coupon and discount
+   8. Payment and EMI
+   9. Approval requests
+   10. Customer and invoice modals
+
+   Sidebar and topbar are controlled by dashboard.css.
+============================================================ */
+
+
+/* ============================================================
+   1. DESIGN VARIABLES
+============================================================ */
+
+:root {
+    --pos-primary: #3156a3;
+    --pos-primary-dark: #24447f;
+    --pos-primary-light: #edf3ff;
+
+    --pos-background: #f5f7fb;
+    --pos-white: #ffffff;
+
+    --pos-text: #202b3c;
+    --pos-muted: #788397;
+
+    --pos-border: #e5eaf1;
+
+    --pos-success: #15976b;
+    --pos-success-light: #e9f8f1;
+
+    --pos-warning: #d88a18;
+    --pos-warning-light: #fff5e5;
+
+    --pos-danger: #d94a4a;
+    --pos-danger-light: #fff0f0;
+
+    --pos-purple: #8064c7;
+
+    --pos-radius: 13px;
+
+    --pos-shadow: 0 4px 18px rgba(31, 48, 80, 0.06);
+}
+
+
+/* ============================================================
+   2. GENERAL PAGE
+============================================================ */
+
+.main-content {
+    background: var(--pos-background);
+    min-height: 100vh;
+}
+
+.dashboard-content {
+    padding: 25px;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.dashboard-content * {
+    box-sizing: border-box;
+}
+
+.dashboard-content button,
+.dashboard-content input,
+.dashboard-content select,
+.dashboard-content textarea {
+    font-family: inherit;
+}
+
+.dashboard-content button {
+    cursor: pointer;
+}
+
+.dashboard-content input,
+.dashboard-content select,
+.dashboard-content textarea {
+    outline: none;
+}
+
+
+/* ============================================================
+   3. BRANCH INFORMATION
+============================================================ */
+
+/* =========================================
+   NEW SALE - DASHBOARD STYLE BRANCH BANNER
+========================================= */
+
+.branch-banner {
+    background: linear-gradient(110deg, #202938, #37465d);
+    color: white;
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 12px;
+}
+
+.branch-banner h3 {
+    
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+
+.branch-banner p {
+    color: #d5dbe5;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.branch-banner span {
+    background: #f59e0b;
+    color: #202938;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+
+
+/* ============================================================
+   4. SALES STATISTICS
+============================================================ */
+
+.sale-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+
+    margin-bottom: 22px;
+}
+
+.sale-stat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-height: 95px;
+    padding: 18px;
+
+    background: var(--pos-white);
+    border: 1px solid var(--pos-border);
+    border-radius: var(--pos-radius);
+
+    box-shadow: var(--pos-shadow);
+}
+
+.stat-icon {
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+.stat-icon.blue {
+    color: var(--pos-primary);
+    background: #edf3ff;
+}
+
+.stat-icon.green {
+    color: var(--pos-success);
+    background: var(--pos-success-light);
+}
+
+.stat-icon.orange {
+    color: var(--pos-warning);
+    background: var(--pos-warning-light);
+}
+
+.stat-icon.purple {
+    color: var(--pos-purple);
+    background: #f1edff;
+}
+
+.sale-stat span {
+    display: block;
+    color: var(--pos-muted);
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.sale-stat h3 {
+    margin: 0;
+    color: var(--pos-text);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   5. MAIN POS LAYOUT
+============================================================ */
+
+.sale-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(340px, 0.95fr);
+    align-items: start;
+    gap: 20px;
+}
+
+.panel {
+    min-width: 0;
+    background: var(--pos-white);
+
+    border: 1px solid var(--pos-border);
+    border-radius: var(--pos-radius);
+
+    box-shadow: var(--pos-shadow);
+}
+
+.products-panel {
+    padding: 22px;
+}
+
+.order-panel {
+    overflow: visible;
+    position: sticky;
+    top: 20px;
+}
+
+.order-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 20px;
+
+    border-bottom: 1px solid var(--pos-border);
+}
+
+.order-body {
+    padding: 20px;
+}
+
+
+/* ============================================================
+   6. PANEL HEADINGS
+============================================================ */
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.panel-heading h3,
+.order-head h3 {
+    margin: 0;
+    color: var(--pos-text);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.panel-heading h3 i,
+.order-head h3 i {
+    color: var(--pos-primary);
+    margin-right: 7px;
+}
+
+.panel-heading p,
+.order-head p {
+    margin: 6px 0 0;
+    color: var(--pos-muted);
+    font-size: 12px;
+}
+
+
+/* ============================================================
+   7. PRODUCT SEARCH
+============================================================ */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    height: 45px;
+    padding: 0 14px;
+
+    background: #f8faff;
+    border: 1px solid var(--pos-border);
+    border-radius: 9px;
+
+    margin-bottom: 17px;
+}
+
+.search-box i {
+    color: var(--pos-muted);
+    font-size: 14px;
+}
+
+.search-box input {
+    flex: 1;
+    width: 100%;
+
+    border: none;
+    background: transparent;
+
+    color: var(--pos-text);
+    font-size: 13px;
+}
+
+.search-box input::placeholder {
+    color: #a2aaba;
+}
+
+.search-box:focus-within {
+    border-color: var(--pos-primary);
+    background: white;
+}
+
+
+/* ============================================================
+   8. PRODUCT CATEGORY CHIPS
+
+   JavaScript creates buttons with .category-chip.
+============================================================ */
+
+.chip-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-bottom: 20px;
+}
+
+.category-chip {
+    padding: 8px 15px;
+
+    background: #f4f6fa;
+    border: 1px solid var(--pos-border);
+    border-radius: 20px;
+
+    color: #637087;
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.category-chip:hover {
+    color: var(--pos-primary);
+    border-color: var(--pos-primary);
+}
+
+.category-chip.active {
+    color: white;
+    background: var(--pos-primary);
+    border-color: var(--pos-primary);
+}
+
+
+/* ============================================================
+   9. PRODUCT GRID
+============================================================ */
+
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-width: 0;
+    min-height: 165px;
+
+    padding: 17px;
+
+    background: white;
+    border: 1px solid var(--pos-border);
+    border-radius: 11px;
+
+    transition: 0.2s ease;
+}
+
+.product-card:hover {
+    border-color: #a9bee8;
+    box-shadow: 0 5px 15px rgba(49, 86, 163, 0.08);
+    transform: translateY(-2px);
+}
+
+.product-info h4 {
+    margin: 0 0 7px;
+
+    color: var(--pos-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.product-info p {
+    margin: 5px 0;
+    font-size: 12px;
+    color: var(--pos-muted);
+}
+
+.product-info .product-price {
+    margin-top: 12px;
+
+    color: var(--pos-primary);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.product-info .stock-info {
+    color: var(--pos-success);
+    font-weight: 600;
+}
+
+.product-info .low-stock {
+    color: var(--pos-danger);
+    font-weight: 600;
+}
+
+.add-product-btn {
+    width: 100%;
+    min-height: 36px;
+
+    margin-top: 15px;
+
+    background: var(--pos-primary-light);
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    color: var(--pos-primary);
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: 0.2s ease;
+}
+
+.add-product-btn:hover {
+    background: var(--pos-primary);
+    color: white;
+}
+
+.add-product-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   10. EMPTY STATES
+============================================================ */
+
+.empty-list,
+.empty-state,
+.empty-cart {
+    padding: 30px 15px;
+
+    text-align: center;
+    color: var(--pos-muted);
+
+    background: #fafbfe;
+    border: 1px dashed var(--pos-border);
+    border-radius: 10px;
+}
+
+.empty-list i,
+.empty-cart i {
+    font-size: 25px;
+    color: #aab5c7;
+    margin-bottom: 10px;
+}
+
+.empty-list p,
+.empty-cart p {
+    margin: 7px 0;
+    font-size: 13px;
+}
+
+.empty-cart small {
+    color: #9aa5b6;
+    font-size: 11px;
+}
+
+
+/* ============================================================
+   11. ORDER SECTIONS
+============================================================ */
+
+.order-section {
+    padding-bottom: 19px;
+    margin-bottom: 19px;
+
+    border-bottom: 1px solid var(--pos-border);
+}
+
+.section-title {
+    margin-bottom: 13px;
+}
+
+.section-title h4,
+.cart-heading h4 {
+    margin: 0;
+
+    color: var(--pos-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.section-title h4 i,
+.cart-heading h4 i {
+    color: var(--pos-primary);
+    margin-right: 6px;
+}
+
+
+/* ============================================================
+   12. FORM FIELDS
+============================================================ */
+
+.field {
+    margin-bottom: 13px;
+}
+
+.field label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #48566d;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea,
+.coupon-row input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 11px 12px;
+
+    color: var(--pos-text);
+    background: #fafbfe;
+
+    border: 1px solid var(--pos-border);
+    border-radius: 8px;
+
+    font-size: 12px;
+    transition: 0.2s ease;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.coupon-row input:focus {
+    background: white;
+    border-color: var(--pos-primary);
+}
+
+.field input:read-only {
+    background: #f0f2f6;
+    cursor: default;
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+.field small {
+    display: block;
+    margin-top: 7px;
+
+    color: var(--pos-muted);
+    font-size: 11px;
+}
+
+
+/* ============================================================
+   13. CUSTOMER SEARCH
+============================================================ */
+
+.customer-search {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.customer-search input {
+    flex: 1;
+    min-width: 0;
+}
+
+.ghost-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 10px 13px;
+
+    color: var(--pos-primary);
+    background: white;
+
+    border: 1px solid #cbd8f0;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.ghost-btn:hover {
+    background: var(--pos-primary-light);
+}
+
+.customer-results {
+    max-height: 190px;
+    overflow-y: auto;
+
+    margin-top: 7px;
+
+    background: white;
+    border: 1px solid var(--pos-border);
+    border-radius: 8px;
+}
+
+.customer-result {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    padding: 11px 12px;
+
+    border-bottom: 1px solid var(--pos-border);
+    cursor: pointer;
+}
+
+.customer-result:last-child {
+    border-bottom: none;
+}
+
+.customer-result:hover {
+    background: var(--pos-primary-light);
+}
+
+.customer-result strong {
+    color: var(--pos-text);
+    font-size: 12px;
+}
+
+.customer-result small {
+    color: var(--pos-muted);
+    font-size: 11px;
+}
+
+.customer-result-empty {
+    padding: 13px;
+    color: var(--pos-muted);
+    font-size: 12px;
+}
+
+.customer-card {
+    margin-top: 10px;
+    padding: 12px;
+
+    background: var(--pos-success-light);
+    border: 1px solid #ccebdc;
+    border-radius: 8px;
+}
+
+.customer-card strong {
+    color: #137a58;
+    font-size: 13px;
+}
+
+.customer-card p {
+    margin: 5px 0;
+    color: #39735f;
+    font-size: 12px;
+}
+
+.customer-card small {
+    color: #668a7b;
+    font-size: 11px;
+}
+
+
+/* ============================================================
+   14. CART
+============================================================ */
+
+.cart-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 13px;
+}
+
+.cart-heading span {
+    padding: 5px 10px;
+
+    background: var(--pos-primary-light);
+    color: var(--pos-primary);
+
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.cart {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    max-height: 330px;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+
+    padding: 12px;
+
+    background: #fafbfe;
+    border: 1px solid var(--pos-border);
+    border-radius: 9px;
+}
+
+.cart-item-info h4 {
+    margin: 0 0 5px;
+    color: var(--pos-text);
+    font-size: 12px;
+}
+
+.cart-item-info small {
+    color: var(--pos-muted);
+    font-size: 10px;
+}
+
+.cart-item-info p {
+    margin: 6px 0 0;
+    color: var(--pos-primary);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.cart-item > strong {
+    grid-column: 2;
+    grid-row: 1;
+
+    align-self: center;
+
+    color: var(--pos-text);
+    font-size: 12px;
+}
+
+.cart-item-controls {
+    grid-column: 1 / -1;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.cart-item-controls button {
+    min-width: 28px;
+    min-height: 27px;
+
+    padding: 4px 8px;
+
+    color: var(--pos-primary);
+    background: white;
+
+    border: 1px solid var(--pos-border);
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.cart-item-controls button:hover {
+    background: var(--pos-primary-light);
+}
+
+.cart-item-controls span {
+    min-width: 20px;
+    text-align: center;
+
+    color: var(--pos-text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   15. CLEAR CART BUTTON
+============================================================ */
+
+.clear-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 8px 11px;
+
+    color: var(--pos-danger);
+    background: var(--pos-danger-light);
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.clear-btn:hover {
+    background: #ffe2e2;
+}
+
+
+/* ============================================================
+   16. COUPON
+============================================================ */
+
+.coupon-row {
+    display: flex;
+    gap: 8px;
+}
+
+.coupon-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 10px 15px;
+
+    color: white;
+    background: var(--pos-primary);
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.primary-btn:hover {
+    background: var(--pos-primary-dark);
+}
+
+.primary-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.coupon-message {
+    margin: 8px 0 0;
+    font-size: 11px;
+}
+
+.coupon-message.success {
+    color: var(--pos-success);
+}
+
+.coupon-message.error {
+    color: var(--pos-danger);
+}
+
+
+/* ============================================================
+   17. PRICE SUMMARY
+============================================================ */
+
+.totals {
+    padding: 16px;
+
+    background: #f8faff;
+    border: 1px solid var(--pos-border);
+    border-radius: 10px;
+
+    margin-bottom: 20px;
+}
+
+.t-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 12px;
+
+    color: #657188;
+    font-size: 12px;
+}
+
+.t-row:last-child {
+    margin-bottom: 0;
+}
+
+.t-row strong {
+    color: var(--pos-text);
+    font-size: 12px;
+}
+
+.t-row.final-total {
+    padding-top: 13px;
+    margin-top: 5px;
+
+    border-top: 1px solid #dfe6f1;
+}
+
+.final-total span {
+    color: var(--pos-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.final-total strong {
+    color: var(--pos-primary);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+
+/* ============================================================
+   18. PAYMENT SECTION
+============================================================ */
+
+.payment-section {
+    padding-top: 2px;
+}
+
+.payment-section .section-title {
+    margin-bottom: 14px;
+}
+
+.pay-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+
+    margin-bottom: 16px;
+}
+
+.pay-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 42px;
+
+    color: #657188;
+    background: #f6f7fa;
+
+    border: 1px solid var(--pos-border);
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.pay-tab.active {
+    color: var(--pos-primary);
+    background: var(--pos-primary-light);
+    border-color: #b9caeb;
+}
+
+.pay-tab:hover {
+    border-color: var(--pos-primary);
+}
+
+
+/* ============================================================
+   19. EMI BOX
+============================================================ */
+
+.emi-box {
+    padding: 14px;
+
+    margin-bottom: 15px;
+
+    background: #f8faff;
+    border: 1px solid #dce6f7;
+    border-radius: 9px;
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.emi-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding-top: 12px;
+    margin-top: 5px;
+
+    border-top: 1px solid #dce6f7;
+}
+
+.emi-result span {
+    color: var(--pos-muted);
+    font-size: 11px;
+}
+
+.emi-result strong {
+    color: var(--pos-primary);
+    font-size: 14px;
+}
+
+
+/* ============================================================
+   20. DUE AMOUNT
+============================================================ */
+
+.due-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 13px;
+
+    margin: 12px 0 15px;
+
+    background: var(--pos-warning-light);
+    border: 1px solid #f5e0b9;
+    border-radius: 8px;
+}
+
+.due-row span {
+    color: #8e641d;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.due-row strong {
+    color: #a66c0c;
+    font-size: 15px;
+}
+
+
+/* ============================================================
+   21. SALE MESSAGES
+============================================================ */
+
+.sale-msg {
+    padding: 11px 13px;
+    margin: 10px 0;
+
+    background: var(--pos-danger-light);
+    border: 1px solid #f2caca;
+    border-radius: 8px;
+
+    color: var(--pos-danger);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.sale-msg.success {
+    color: var(--pos-success);
+    background: var(--pos-success-light);
+    border-color: #c8ebdc;
+}
+
+.sale-msg.warning {
+    color: #a66c0c;
+    background: var(--pos-warning-light);
+    border-color: #f5e0b9;
+}
+
+#approvalMsg {
+    margin-top: 8px;
+}
+
+
+/* ============================================================
+   22. COMPLETE SALE BUTTON
+============================================================ */
+
+.complete-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    width: 100%;
+    min-height: 47px;
+
+    padding: 12px;
+
+    color: white;
+    background: var(--pos-success);
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: 0.2s ease;
+}
+
+.complete-btn:hover {
+    background: #107c58;
+}
+
+.complete-btn:disabled {
+    background: #aeb9c9;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   23. DISCOUNT APPROVAL SECTION
+============================================================ */
+
+.approval-section {
+    padding: 20px;
+    margin-bottom: 20px;
+
+    background: white;
+    border: 1px solid var(--pos-border);
+    border-radius: var(--pos-radius);
+
+    box-shadow: var(--pos-shadow);
+}
+
+.section-heading {
+    margin-bottom: 13px;
+}
+
+.section-heading h3 {
+    margin: 0;
+    color: var(--pos-text);
+    font-size: 16px;
+}
+
+.approval-section > p {
+    color: var(--pos-muted);
+    font-size: 12px;
+}
+
+.approval-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 15px;
+    margin-top: 12px;
+
+    background: #f8faff;
+    border: 1px solid var(--pos-border);
+    border-radius: 9px;
+}
+
+.approval-card strong {
+    color: var(--pos-text);
+    font-size: 13px;
+}
+
+.approval-card p {
+    color: var(--pos-muted);
+    font-size: 12px;
+}
+
+.approval-status {
+    display: inline-block;
+    padding: 5px 9px;
+
+    color: var(--pos-success);
+    background: var(--pos-success-light);
+
+    border-radius: 15px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.approval-card button {
+    padding: 9px 13px;
+
+    color: white;
+    background: var(--pos-primary);
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.approval-card button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   24. MODALS
+============================================================ */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(18, 29, 49, 0.58);
+    backdrop-filter: blur(3px);
+
+    overflow-y: auto;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 23px;
+
+    background: white;
+    border-radius: 14px;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.17);
+}
+
+.modal-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding-bottom: 17px;
+    margin-bottom: 18px;
+
+    border-bottom: 1px solid var(--pos-border);
+}
+
+.modal-heading h3 {
+    margin: 0;
+    color: var(--pos-text);
+    font-size: 17px;
+}
+
+.modal-heading p {
+    margin: 5px 0 0;
+    color: var(--pos-muted);
+    font-size: 11px;
+}
+
+.modal-close {
+    width: 33px;
+    height: 33px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--pos-muted);
+    background: #f1f3f7;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 13px;
+}
+
+.modal-close:hover {
+    color: var(--pos-danger);
+    background: var(--pos-danger-light);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    padding-top: 16px;
+    margin-top: 10px;
+
+    border-top: 1px solid var(--pos-border);
+}
+
+
+/* ============================================================
+   25. INVOICE
+============================================================ */
+
+.invoice-box {
+    max-width: 750px;
+}
+
+.invoice-box-wrapper {
+    padding: 10px 0;
+}
+
+.invoice {
+    width: 100%;
+    color: #222;
+    font-family: Arial, sans-serif;
+}
+
+.invoice-header {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.invoice-header h2 {
+    margin: 0 0 7px;
+    color: #243b68;
+    font-size: 21px;
+}
+
+.invoice-header p {
+    margin: 4px 0;
+    font-size: 12px;
+}
+
+.invoice-details {
+    margin: 16px 0;
+}
+
+.invoice-details p {
+    margin: 7px 0;
+    font-size: 12px;
+}
+
+.invoice-table {
+    width: 100%;
+    margin: 17px 0;
+
+    border-collapse: collapse;
+}
+
+.invoice-table th,
+.invoice-table td {
+    padding: 10px 8px;
+
+    border: 1px solid #e1e5ec;
+
+    text-align: left;
+    font-size: 11px;
+}
+
+.invoice-table th {
+    background: #f0f4fa;
+    color: #243b68;
+}
+
+.invoice-summary {
+    max-width: 350px;
+    margin-left: auto;
+}
+
+.invoice-summary p {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin: 9px 0;
+    font-size: 12px;
+}
+
+.invoice-summary strong {
+    text-align: right;
+}
+
+.invoice-summary .invoice-total {
+    padding-top: 12px;
+    border-top: 1px solid #dfe4ec;
+
+    color: #3156a3;
+    font-size: 15px;
+}
+
+.invoice-footer {
+    margin-top: 22px;
+    text-align: center;
+}
+
+.invoice-footer p {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.invoice-footer small {
+    color: #777;
+    font-size: 10px;
+}
+
+
+/* ============================================================
+   26. RESPONSIVE DESIGN - TABLET
+============================================================ */
+
+@media (max-width: 1100px) {
+
+    .sale-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sale-layout {
+        grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr);
+        gap: 14px;
+    }
+
+    .products-panel {
+        padding: 17px;
+    }
+
+    .order-body,
+    .order-head {
+        padding: 16px;
+    }
+}
+
+
+/* ============================================================
+   27. RESPONSIVE DESIGN - SMALL TABLET
+============================================================ */
+
+@media (max-width: 850px) {
+
+    .dashboard-content {
+        padding: 18px;
+    }
+
+    .sale-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .order-panel {
+        position: static;
+    }
+
+    .product-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ============================================================
+   28. RESPONSIVE DESIGN - MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+
+    .dashboard-content {
+        padding: 13px;
+    }
+
+    .branch-banner {
+        padding: 15px;
+    }
+
+    .sale-stats {
+        gap: 10px;
+    }
+
+    .sale-stat {
+        min-height: 82px;
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .stat-icon {
+        width: 37px;
+        height: 37px;
+        font-size: 15px;
+    }
+
+    .sale-stat span {
+        font-size: 10px;
+    }
+
+    .sale-stat h3 {
+        font-size: 19px;
+    }
+
+    .products-panel {
+        padding: 14px;
+    }
+
+    .order-head,
+    .order-body {
+        padding: 14px;
+    }
+
+    .product-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .product-card {
+        padding: 12px;
+        min-height: 150px;
+    }
+
+    .product-info h4 {
+        font-size: 12px;
+    }
+
+    .product-info .product-price {
+        font-size: 15px;
+    }
+
+    .approval-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+
+/* ============================================================
+   29. RESPONSIVE DESIGN - SMALL MOBILE
+============================================================ */
+
+@media (max-width: 380px) {
+
+    .sale-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .product-list {
+        grid-template-columns: 1fr;
+    }
+
+    .customer-search {
+        flex-direction: column;
+    }
+
+    .customer-search .ghost-btn {
+        width: 100%;
+    }
+
+    .two-col {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .coupon-row {
+        flex-direction: column;
+    }
+
+    .coupon-row button {
+        width: 100%;
+    }
+
+    .modal-box {
+        padding: 16px;
+    }
+
+}
+
+
+/* ============================================================
+   30. PRINT
+============================================================ */
+
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    #invoicePrint,
+    #invoicePrint * {
+        visibility: visible;
+    }
+
+    #invoicePrint {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+    }
+
+}
+
+/* ============================================================
+   EMPLOYEE NEW SALE - DASHBOARD TOPBAR
+   Matching the existing dashboard color palette.
+============================================================ */
+
+.topbar {
+    background: #ffffff;
+    padding: 20px 28px;
+    border-bottom: 1px solid #e8edf3;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    min-height: 85px;
+}
+
+.topbar-left h2 {
+    color: #14243a;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.topbar-left p {
+    color: #7b8796;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Right side profile area */
+.topbar-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* Employee profile */
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Employee avatar */
+.profile-avatar {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+
+    border-radius: 50%;
+
+    background: #e8ad45;
+    color: #14243a;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* Employee name */
+.profile-details h4 {
+    color: #14243a;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 3px;
+}
+
+/* Employee role */
+.profile-details p {
+    color: #263d59;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 0 2px;
+    text-transform: capitalize;
+}
+
+/* Assigned branch */
+.profile-details small {
+    color: #7b8796;
+    font-size: 11px;
+}
+
+/* Responsive topbar */
+@media (max-width: 600px) {
+
+    .topbar {
+        padding: 15px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .topbar-right {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .topbar-left h2 {
+        font-size: 20px;
+    }
+}

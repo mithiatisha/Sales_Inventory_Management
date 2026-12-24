@@ -1,0 +1,893 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>New Sale | Dhaka Electric & Furniture</title>
+
+    <!-- Common website styling -->
+    <link rel="stylesheet" href="../../style.css">
+
+    <!-- Employee dashboard styling -->
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <!-- New Sale page styling -->
+    <link rel="stylesheet" href="../css/new-sale.css">
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <!-- Company name and panel title -->
+            <div class="sidebar-header">
+                <h2>
+                    <i class="fa-solid fa-couch"></i>
+                    Dhaka Electric & Furniture
+                </h2>
+
+                <p>Employee Panel</p>
+            </div>
+
+            <!-- Employee navigation menu -->
+            <nav class="sidebar-menu">
+
+                <a href="dashboard.html">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Dashboard
+                </a>
+
+                <a href="stock-management.html">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    Stock Management
+                </a>
+
+                <!-- Active page -->
+                <a href="new-sale.html" class="active">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    New Sale
+                </a>
+
+                <a href="sales-payments.html">
+                    <i class="fa-solid fa-money-bill-wave"></i>
+                    Sales & Payments
+                </a>
+
+                <a href="reports.html">
+                    <i class="fa-solid fa-file-lines"></i>
+                    Reports
+                </a>
+
+                <a href="profile.html">
+                    <i class="fa-solid fa-user"></i>
+                    My Profile
+                </a>
+
+                <a href="#" id="logoutBtn" class="logout-link">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <main class="main-content">
+
+            <!-- =====================================
+                 TOP NAVIGATION BAR
+                 Same design as Employee Dashboard
+            ====================================== -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <!-- Mobile sidebar toggle -->
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h2>New Sale</h2>
+                        <p>Create a new customer sale</p>
+                    </div>
+
+                </div>
+
+                <!-- Employee profile -->
+                <div class="employee-info">
+
+                    <div class="employee-avatar">
+                       <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                       <h4 id="topEmployeeName">Employee</h4>
+                       <p id="employeeRole">Employee</p>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =====================================
+                 PAGE CONTENT
+            ====================================== -->
+
+            <section class="dashboard-content">
+
+                <!-- =====================================
+                     BRANCH INFORMATION
+                     Same design as Employee Dashboard
+                ====================================== -->
+
+                <div class="branch-banner">
+
+                    <div>
+                        <h3>
+                            <i class="fa-solid fa-store"></i>
+                            Branch Information
+                        </h3>
+
+                        <p id="branchName">Loading branch...</p>
+                    </div>
+
+                    <span>Employee Access</span>
+
+                </div>
+
+
+                <!-- =====================================
+                     SALES STATISTICS
+                ====================================== -->
+
+                <div class="sale-stats">
+
+                    <!-- Available products -->
+                    <div class="sale-stat">
+
+                        <div class="stat-icon blue">
+                            <i class="fas fa-box"></i>
+                        </div>
+
+                        <div>
+                            <span>Available Products</span>
+                            <h3 id="statProducts">0</h3>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Cart items -->
+                    <div class="sale-stat">
+
+                        <div class="stat-icon green">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+
+                        <div>
+                            <span>Cart Items</span>
+                            <h3 id="statCart">0</h3>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Low stock products -->
+                    <div class="sale-stat">
+
+                        <div class="stat-icon orange">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+
+                        <div>
+                            <span>Low Stock Products</span>
+                            <h3 id="statLow">0</h3>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Sale status -->
+                    <div class="sale-stat">
+
+                        <div class="stat-icon purple">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+
+                        <div>
+                            <span>Sale Status</span>
+                            <h3 id="statStatus">Ready</h3>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- General sale message -->
+                <div id="saleMsg"
+                    class="sale-msg"
+                    style="display:none;">
+                </div>
+
+
+                <!-- =====================================
+                     MAIN POS LAYOUT
+                ====================================== -->
+
+                <div class="sale-layout">
+
+
+                    <!-- =====================================
+                         LEFT: PRODUCT SECTION
+                    ====================================== -->
+
+                    <section class="panel products-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <h3>
+                                    <i class="fas fa-boxes-stacked"></i>
+                                    Available Products
+                                </h3>
+
+                                <p>Select products for this sale</p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Product search -->
+                        <div class="search-box">
+
+                            <i class="fas fa-search"></i>
+
+                            <input
+                                type="search"
+                                id="productSearch"
+                                placeholder="Search product name or code..."
+                                autocomplete="off">
+
+                        </div>
+
+
+                        <!-- Product categories -->
+                        <div class="chip-row" id="categoryChips">
+
+                            <button
+                                type="button"
+                                class="category-chip active"
+                                data-category="All">
+
+                                All
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- Product list -->
+                        <div class="product-list" id="productList">
+
+                            <div class="empty-list">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                <p>Loading products...</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+
+                    <!-- =====================================
+                         RIGHT: ORDER SECTION
+                    ====================================== -->
+
+                    <section class="panel order-panel">
+
+                        <div class="order-head">
+
+                            <div>
+                                <h3>
+                                    <i class="fas fa-receipt"></i>
+                                    Current Order
+                                </h3>
+
+                                <p>Customer and payment details</p>
+                            </div>
+
+                            <button
+                                type="button"
+                                id="clearCart"
+                                class="clear-btn">
+
+                                <i class="fas fa-trash-alt"></i>
+                                Clear
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="order-body">
+
+
+                            <!-- =====================================
+                                 CUSTOMER INFORMATION
+                            ====================================== -->
+
+                            <div class="order-section">
+
+                                <div class="section-title">
+                                    <h4>
+                                        <i class="fas fa-user"></i>
+                                        Customer Information
+                                    </h4>
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label for="customerSearch">
+                                        Search Customer
+                                    </label>
+
+                                    <div class="customer-search">
+
+                                        <input
+                                            type="search"
+                                            id="customerSearch"
+                                            placeholder="Enter customer name or phone..."
+                                            autocomplete="off">
+
+                                        <button
+                                            type="button"
+                                            id="newCustomerBtn"
+                                            class="ghost-btn">
+
+                                            <i class="fas fa-plus"></i>
+                                            New
+
+                                        </button>
+
+                                    </div>
+
+
+                                    <!-- Customer search results -->
+                                    <div
+                                        id="customerResults"
+                                        class="customer-results"
+                                        style="display:none;">
+                                    </div>
+
+
+                                    <!-- Selected customer -->
+                                    <div
+                                        id="customerCard"
+                                        class="customer-card"
+                                        style="display:none;">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- =====================================
+                                 CART ITEMS
+                            ====================================== -->
+
+                            <div class="order-section">
+
+                                <div class="cart-heading">
+
+                                    <h4>
+                                        <i class="fas fa-shopping-basket"></i>
+                                        Order Items
+                                    </h4>
+
+                                    <span id="cartCount">0 Items</span>
+
+                                </div>
+
+
+                                <div id="cartItems" class="cart">
+
+                                    <div class="cart-empty">
+                                        <i class="fas fa-shopping-cart"></i>
+                                        <p>Your cart is empty.</p>
+                                        <small>Add products to create a sale.</small>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- =====================================
+                                 COUPON SECTION
+                            ====================================== -->
+
+                            <div class="order-section">
+
+                                <div class="section-title">
+                                    <h4>
+                                        <i class="fas fa-ticket-alt"></i>
+                                        Coupon
+                                    </h4>
+                                </div>
+
+
+                                <div class="coupon-row">
+
+                                    <input
+                                        type="text"
+                                        id="couponInput"
+                                        placeholder="Enter coupon code"
+                                        autocomplete="off">
+
+                                    <button
+                                        type="button"
+                                        id="applyCoupon"
+                                        class="primary-btn">
+
+                                        Apply
+
+                                    </button>
+
+                                </div>
+
+
+                                <p
+                                    id="couponMsg"
+                                    class="coupon-message"
+                                    style="display:none;">
+                                </p>
+
+                            </div>
+
+
+
+                            <!-- =====================================
+                                 EXTRA DISCOUNT
+                            ====================================== -->
+
+                            <div class="order-section">
+
+                                <div class="section-title">
+                                    <h4>
+                                        <i class="fas fa-percent"></i>
+                                        Additional Discount
+                                    </h4>
+                                </div>
+
+
+                                <div class="field">
+
+                                    <label for="extraDiscount">
+                                        Discount Percentage (%)
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="extraDiscount"
+                                        value="0"
+                                        min="0"
+                                        max="100"
+                                        step="0.01">
+
+                                    <small id="discountLimitText">
+                                        Loading discount limit...
+                                    </small>
+
+                                </div>
+
+
+                                <div
+                                    id="approvalMsg"
+                                    class="sale-msg"
+                                    style="display:none;">
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- =====================================
+                                 PRICE SUMMARY
+                            ====================================== -->
+
+                            <div class="totals">
+
+                                <div class="t-row">
+                                    <span>Subtotal</span>
+                                    <strong id="subTotal">৳0.00</strong>
+                                </div>
+
+                                <div class="t-row">
+                                    <span>Coupon Discount</span>
+                                    <strong id="couponAmt">৳0.00</strong>
+                                </div>
+
+                                <div class="t-row">
+                                    <span>Extra Discount</span>
+                                    <strong id="extraAmt">৳0.00</strong>
+                                </div>
+
+                                <div class="t-row">
+                                    <span>EMI Interest</span>
+                                    <strong id="interestAmt">৳0.00</strong>
+                                </div>
+
+                                <div class="t-row final-total">
+                                    <span>Grand Total</span>
+                                    <strong id="finalTotal">৳0.00</strong>
+                                </div>
+
+                            </div>
+
+
+
+                            <!-- =====================================
+                                 PAYMENT SECTION
+                            ====================================== -->
+
+                            <div class="payment-section">
+
+                                <div class="section-title">
+                                    <h4>
+                                        <i class="fas fa-wallet"></i>
+                                        Payment Information
+                                    </h4>
+                                </div>
+
+
+                                <!-- Cash and EMI tabs -->
+                                <div class="pay-tabs">
+
+                                    <button
+                                        type="button"
+                                        class="pay-tab active"
+                                        data-mode="cash">
+
+                                        <i class="fas fa-money-bill-wave"></i>
+                                        Cash
+
+                                    </button>
+
+
+                                    <button
+                                        type="button"
+                                        class="pay-tab"
+                                        data-mode="emi">
+
+                                        <i class="fas fa-calendar-alt"></i>
+                                        EMI
+
+                                    </button>
+
+                                </div>
+
+
+
+                                <!-- EMI options -->
+                                <div
+                                    id="emiBox"
+                                    class="emi-box"
+                                    style="display:none;">
+
+                                    <div class="two-col">
+
+                                        <div class="field">
+
+                                            <label for="emiMonths">
+                                                EMI Duration
+                                            </label>
+
+                                            <select id="emiMonths">
+                                                <option value="3">3 Months</option>
+                                                <option value="6">6 Months</option>
+                                                <option value="9">9 Months</option>
+                                                <option value="12">12 Months</option>
+                                            </select>
+
+                                        </div>
+
+
+                                        <div class="field">
+
+                                            <label for="emiRate">
+                                                Interest Rate (%)
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                id="emiRate"
+                                                value="0"
+                                                readonly>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="emi-result">
+
+                                        <span>Estimated Monthly Installment</span>
+
+                                        <strong id="emiMonthly">৳0.00</strong>
+
+                                    </div>
+
+                                </div>
+
+
+
+                                <!-- Initial payment -->
+                                <div class="field">
+
+                                    <label for="paidNow">
+                                        Initial Payment (৳)
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="paidNow"
+                                        value="0"
+                                        min="0"
+                                        step="0.01"
+                                        readonly>
+
+                                </div>
+
+
+                                <!-- Due amount -->
+                                <div class="due-row">
+
+                                    <span>Remaining Due</span>
+
+                                    <strong id="dueAmt">৳0.00</strong>
+
+                                </div>
+
+
+                                <!-- Complete sale -->
+                                <button
+                                    type="button"
+                                    id="completeSale"
+                                    class="complete-btn"
+                                    disabled>
+
+                                    <i class="fas fa-check-circle"></i>
+                                    Complete Sale
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- ==============================================
+         NEW CUSTOMER MODAL
+    =============================================== -->
+
+    <div id="customerModal" class="modal" style="display:none;">
+
+        <div class="modal-box">
+
+            <div class="modal-heading">
+
+                <div>
+                    <h3>Add New Customer</h3>
+                    <p>Enter customer information</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="cCancel"
+                    class="modal-close"
+                    aria-label="Close customer form">
+
+                    <i class="fas fa-times"></i>
+
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="field">
+
+                    <label for="cName">Customer Name</label>
+
+                    <input
+                        type="text"
+                        id="cName"
+                        placeholder="Enter customer name"
+                        required>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="cPhone">Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="cPhone"
+                        placeholder="01XXXXXXXXX"
+                        maxlength="14"
+                        required>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="cAddress">Address</label>
+
+                    <textarea
+                        id="cAddress"
+                        rows="3"
+                        placeholder="Enter customer address"></textarea>
+
+                </div>
+
+
+                <div
+                    id="cMsg"
+                    class="sale-msg"
+                    style="display:none;">
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="cCancelFooter"
+                    class="ghost-btn">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="button"
+                    id="cSave"
+                    class="primary-btn">
+
+                    <i class="fas fa-save"></i>
+                    Save Customer
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==============================================
+         INVOICE MODAL
+    =============================================== -->
+
+    <div id="invoiceModal" class="modal" style="display:none;">
+
+        <div class="modal-box invoice-box">
+
+            <div class="modal-heading">
+
+                <div>
+                    <h3>Sale Invoice</h3>
+                    <p>Transaction completed</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="invoiceClose"
+                    class="modal-close"
+                    aria-label="Close invoice">
+
+                    <i class="fas fa-times"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- JavaScript generates invoice content here -->
+            <div
+                id="invoicePrint"
+                class="invoice-box-wrapper">
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="invoicePrintBtn"
+                    class="primary-btn">
+
+                    <i class="fas fa-print"></i>
+                    Print Invoice
+
+                </button>
+
+                <button
+                    type="button"
+                    id="invoiceCloseFooter"
+                    class="ghost-btn">
+
+                    Close
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==============================================
+         JAVASCRIPT FILES
+    =============================================== -->
+
+    <!-- Common API connection -->
+    <script src="../../shared/js/api.js"></script>
+
+    <!-- Employee profile/dashboard functions -->
+    <script src="../../shared/js/profile.js"></script>
+
+    <!-- New Sale page functionality -->
+    <script src="../js/new-sale.js"></script>
+
+</body>
+
+</html>

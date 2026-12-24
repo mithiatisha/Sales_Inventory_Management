@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stock Management | Dhaka Electric & Furniture</title>
+
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/stock-management.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-couch"></i>
+            <div>
+                <h2>Dhaka Electric</h2>
+                <p>& Furniture</p>
+            </div>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="../dashboard.html" class="menu-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="new-sale.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>New Sale</span>
+            </a>
+
+            <a href="stock-management.html" class="menu-item active">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Stock Management</span>
+            </a>
+
+            <a href="sales-payments.html" class="menu-item">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                <span>Sales & Payments</span>
+            </a>
+
+            <a href="employees.html" class="menu-item">
+                <i class="fa-solid fa-users"></i>
+                <span>Employees</span>
+            </a>
+
+            <a href="branches.html" class="menu-item">
+                <i class="fa-solid fa-code-branch"></i>
+                <span>Branches</span>
+            </a>
+
+            <a href="approvals.html" class="menu-item">
+                <i class="fa-solid fa-percent"></i>
+                <span>Approvals</span>
+            </a>
+
+            <a href="reports.html" class="menu-item">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Reports</span>
+            </a>
+
+            <div class="menu-title">ACCOUNT</div>
+
+            <a href="profile.html" class="menu-item">
+                <i class="fa-solid fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="settings.html" class="menu-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <button class="logout-btn" id="logoutBtn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h2>Stock Management</h2>
+                <p>Add products and track stock for every branch.</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification-btn" title="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="profile-info">
+                    <div class="profile-avatar" id="userAvatar">U</div>
+
+                    <div>
+                        <h4 id="userName">Loading...</h4>
+                        <p id="userRole">Loading...</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ACTION BAR -->
+        <section class="action-bar">
+
+            <div class="action-bar-left">
+                <i class="fa-solid fa-warehouse"></i>
+
+                <div>
+                    <strong>Branch inventory</strong>
+                    <span>Choose a branch or view all branches together</span>
+                </div>
+            </div>
+
+            <div class="action-bar-right">
+
+                <select id="branchFilter" aria-label="Filter by branch">
+                    <option value="">All branches</option>
+                </select>
+
+                <button type="button"
+                    class="add-product-btn"
+                    id="addProductBtn">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Add product
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK STATS -->
+        <section class="stock-stats">
+
+            <div class="stock-stat blue">
+                <i class="fa-solid fa-box"></i>
+
+                <div>
+                    <strong id="statProducts">0</strong>
+                    <span>Products</span>
+                </div>
+            </div>
+
+            <div class="stock-stat green">
+                <i class="fa-solid fa-cubes"></i>
+
+                <div>
+                    <strong id="statQty">0</strong>
+                    <span>Total quantity</span>
+                </div>
+            </div>
+
+            <div class="stock-stat orange">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                <div>
+                    <strong id="statLow">0</strong>
+                    <span>Low / out of stock</span>
+                </div>
+            </div>
+
+            <div class="stock-stat purple">
+                <i class="fa-solid fa-sack-dollar"></i>
+
+                <div>
+                    <strong id="statValue">৳ 0</strong>
+                    <span>Total stock value</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- BRANCH WISE SUMMARY -->
+        <section class="panel">
+
+            <div class="panel-head">
+
+                <h3>
+                    <i class="fa-solid fa-code-branch"></i>
+                    Branch wise stock
+                </h3>
+
+                <span>Click a branch to see its stock list</span>
+
+            </div>
+
+            <div class="branch-grid" id="branchSummary"></div>
+
+        </section>
+
+
+        <!-- STOCK LIST -->
+        <section class="panel">
+
+            <div class="panel-head">
+
+                <h3>
+                    <i class="fa-solid fa-list"></i>
+                    Stock list
+                </h3>
+
+                <span id="resultCount"></span>
+
+            </div>
+
+            <!-- TOOLBAR -->
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="stockSearch"
+                        placeholder="Search by ID/code, name or category">
+
+                </div>
+
+                <select id="categoryFilter" aria-label="Filter by category">
+                    <option value="">All categories</option>
+                </select>
+
+            </div>
+
+
+            <!-- STOCK TABLE -->
+            <div class="table-wrap">
+
+                <table class="stock-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID / Code</th>
+                            <th>Product name</th>
+                            <th>Category</th>
+                            <th>Branch name</th>
+                            <th class="r">Quantity</th>
+                            <th class="r">Price</th>
+                            <th class="r">Total</th>
+                            <th class="c">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="stockBody"></tbody>
+
+                    <tfoot id="stockFoot"></tfoot>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            © 2026 Dhaka Electric & Furniture Management System
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================
+     ADD / EDIT PRODUCT MODAL
+===================================== -->
+
+<div class="modal hidden" id="productModal">
+
+    <form class="modal-box" id="productForm" novalidate>
+
+        <h3 id="modalTitle">Add product</h3>
+
+
+        <!-- PRODUCT CODE AND CATEGORY -->
+        <div class="two-col">
+
+            <div class="field">
+
+                <label for="pCode">Product Code</label>
+
+                <input
+                    type="text"
+                    id="pCode"
+                    placeholder="e.g. FAN-001"
+                    autocomplete="off"
+                    required>
+
+            </div>
+
+
+            <!-- CATEGORY -->
+            <div class="field">
+
+                <label for="pCategory">Category</label>
+
+                <select id="pCategory" required>
+                    <option value="">Select category</option>
+                </select>
+
+                <button type="button"
+                    class="add-category-btn"
+                    id="addCategoryToggle">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Add Category
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             ADD CATEGORY FORM
+        ====================================== -->
+
+        <div class="category-form hidden" id="categoryForm">
+
+            <h4>
+                <i class="fa-solid fa-layer-group"></i>
+                Create New Category
+            </h4>
+
+            <div class="field">
+
+                <label for="newCategoryName">Category Name</label>
+
+                <input
+                    type="text"
+                    id="newCategoryName"
+                    placeholder="e.g. Electronics"
+                    maxlength="100">
+
+            </div>
+
+            <div class="field">
+
+                <label for="newCategoryDescription">
+                    Description (Optional)
+                </label>
+
+                <textarea
+                    id="newCategoryDescription"
+                    rows="2"
+                    placeholder="Enter category description"></textarea>
+
+            </div>
+
+            <p id="categoryMsg"></p>
+
+            <div class="category-actions">
+
+                <button type="button"
+                    class="ghost-btn"
+                    id="cancelCategory">
+
+                    Cancel
+
+                </button>
+
+                <button type="button"
+                    class="primary-btn"
+                    id="saveCategory">
+
+                    <i class="fa-solid fa-check"></i>
+                    Save Category
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT NAME -->
+        <div class="field">
+
+            <label for="pName">Product Name</label>
+
+            <input
+                type="text"
+                id="pName"
+                placeholder="e.g. Ceiling Fan 56 inch"
+                required>
+
+        </div>
+
+
+        <!-- PURCHASE AND SELLING PRICE -->
+        <div class="two-col">
+
+            <div class="field">
+
+                <label for="pPurchasePrice">Purchase Price (৳)</label>
+
+                <input
+                    type="number"
+                    id="pPurchasePrice"
+                    min="0"
+                    step="0.01"
+                    placeholder="0.00"
+                    required>
+
+            </div>
+
+            <div class="field">
+
+                <label for="pPrice">Selling Price (৳)</label>
+
+                <input
+                    type="number"
+                    id="pPrice"
+                    min="0"
+                    step="0.01"
+                    placeholder="0.00"
+                    required>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUANTITY AND BRANCH -->
+        <div class="two-col">
+
+            <div class="field">
+
+                <label for="pQty">Stock Quantity</label>
+
+                <input
+                    type="number"
+                    id="pQty"
+                    min="0"
+                    step="1"
+                    placeholder="0"
+                    required>
+
+            </div>
+
+            <div class="field">
+
+                <label for="pBranch">Branch</label>
+
+                <select id="pBranch" required>
+                    <option value="">Select branch</option>
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOTAL VALUE -->
+        <div class="preview-total">
+
+            <span>Total stock value</span>
+
+            <strong id="pTotal">৳ 0</strong>
+
+        </div>
+
+
+        <!-- PRODUCT FORM MESSAGE -->
+        <p id="formMsg" class="form-msg"></p>
+
+
+        <!-- BUTTONS -->
+        <div class="modal-actions">
+
+            <button type="button"
+                class="ghost-btn"
+                id="pCancel">
+
+                Cancel
+
+            </button>
+
+            <button type="submit"
+                class="primary-btn"
+                id="pSave">
+
+                Save product
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- TOAST -->
+<div class="toast hidden" id="toast" role="status"></div>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script src="../../shared/js/api.js"></script>
+<script src="../../shared/js/profile.js"></script>
+<script src="../js/stock-management.js"></script>
+
+</body>
+</html>

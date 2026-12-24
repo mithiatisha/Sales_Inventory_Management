@@ -1,0 +1,71 @@
+.settings-card {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #e9edf2;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    overflow: hidden;
+}
+
+.sc-header {
+    background: #f4f7fb;
+    padding: 15px 20px;
+    border-bottom: 1px solid #e9edf2;
+}
+
+.sc-header h3 {
+    margin: 0 0 3px 0;
+    color: #14243a;
+    font-size: 16px;
+}
+
+.sc-header p {
+    margin: 0;
+    font-size: 12px;
+    color: #7b8796;
+}
+
+.sc-body {
+    padding: 20px;
+}
+
+.form-group {
+    margin-bottom: 5px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #14243a;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d9e0;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.hint {
+    display: block;
+    font-size: 11px;
+    color: #7b8796;
+    margin-top: 3px;
+}
+
+.save-btn {
+    background: #0265dc;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background: #0152b3;
+}

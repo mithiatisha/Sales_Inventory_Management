@@ -1,0 +1,171 @@
+
+/* =========================================
+   EMPLOYEE REPORTS PAGE
+   Dashboard CSS is reused
+========================================= */
+
+.report-filter-section {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.report-filter-section .section-header {
+    margin-bottom: 18px;
+}
+
+.report-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.report-form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.report-form-group input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #dce2eb;
+    border-radius: 6px;
+    outline: none;
+}
+
+.report-form-group input:focus {
+    border-color: #2878e5;
+}
+
+.report-btn {
+    padding: 10px 15px;
+    border: 1px solid #dce2eb;
+    background: #ffffff;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.report-btn.primary {
+    width: 100%;
+    background: #2878e5;
+    color: white;
+    border-color: #2878e5;
+}
+
+.report-btn:hover {
+    opacity: 0.9;
+}
+
+/* Report Tabs */
+.report-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 15px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.report-tab {
+    padding: 10px 14px;
+    border: 1px solid #dce2eb;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.report-tab.active {
+    background: #2878e5;
+    border-color: #2878e5;
+    color: white;
+}
+
+/* Search */
+.report-search {
+    margin: 17px 0;
+}
+
+.report-search input {
+    width: 280px;
+    max-width: 100%;
+    padding: 11px;
+    border: 1px solid #dce2eb;
+    border-radius: 6px;
+    outline: none;
+}
+
+.report-search input:focus {
+    border-color: #2878e5;
+}
+
+/* Report table */
+.report-table-section table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.report-table-section th,
+.report-table-section td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #eeeeee;
+    text-align: left;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.report-table-section th {
+    background: #f5f7fb;
+    color: #34445d;
+}
+
+.report-table-section tbody tr:hover {
+    background: #f8faff;
+}
+
+.report-footer {
+    padding-top: 15px;
+    font-size: 13px;
+    color: #777777;
+}
+
+.report-error {
+    padding: 15px;
+    margin: 10px 0;
+    background: #fff0ef;
+    color: #c0392b;
+    border-radius: 6px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    .report-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .report-search input {
+        width: 100%;
+    }
+
+    .report-filter-section {
+        padding: 15px;
+    }
+}
+
+@media print {
+    .report-filter-section,
+    .report-tabs,
+    .report-search,
+    #printBtn {
+        display: none !important;
+    }
+}

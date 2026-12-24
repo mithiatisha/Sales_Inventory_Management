@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Dashboard | Dhaka Electric & Furniture</title>
+
+    <!-- Main and dashboard CSS files -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <!-- Company name and panel title -->
+        <div class="sidebar-header">
+            <h2>
+                <i class="fa-solid fa-couch"></i>
+                Dhaka Electric & Furniture
+            </h2>
+
+            <p>Employee Panel</p>
+        </div>
+
+    
+        <!-- Employee navigation menu -->
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="active">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+            </a>
+
+            <a href="stock-management.html">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                Stock Management
+            </a>
+
+            <a href="new-sale.html">
+                <i class="fa-solid fa-cart-plus"></i>
+                New Sale
+            </a>
+
+            <a href="sales-payments.html">
+                <i class="fa-solid fa-money-bill-wave"></i>
+                Sales & Payments
+            </a>
+
+            <a href="reports.html">
+                <i class="fa-solid fa-file-lines"></i>
+                Reports
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+                My Profile
+            </a>
+
+            <a href="#" id="logoutBtn" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content">
+
+        <!-- Top navigation bar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <!-- Mobile sidebar toggle button -->
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>Employee Dashboard</h2>
+                    <p>Welcome to your branch dashboard</p>
+                </div>
+
+            </div>
+
+            <!-- Employee name and assigned Role -->
+            <div class="employee-info">
+
+                <div class="employee-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <h4 id="topEmployeeName">Employee</h4>
+                     <p id="employeeRole">Employee</p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             DASHBOARD CONTENT
+        ====================================== -->
+
+        <section class="dashboard-content">
+
+            <!-- Assigned branch information -->
+            <div class="branch-banner">
+
+                <div>
+                    <h3>
+                        <i class="fa-solid fa-store"></i>
+                        Branch Information
+                    </h3>
+
+                    <p id="branchName">Loading branch...</p>
+                </div>
+
+                <span>Employee Access</span>
+
+            </div>
+
+
+            <!-- =====================================
+                 DASHBOARD SUMMARY CARDS
+            ====================================== -->
+
+            <div class="summary-grid">
+
+                <!-- Total sales -->
+                <div class="summary-card">
+
+                    <div class="card-icon sales-icon">
+                        <i class="fa-solid fa-sack-dollar"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Sales</p>
+                        <h2 id="totalSales">৳0.00</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- Today's sales -->
+                <div class="summary-card">
+
+                    <div class="card-icon today-icon">
+                        <i class="fa-solid fa-calendar-day"></i>
+                    </div>
+
+                    <div>
+                        <p>Today's Sales</p>
+                        <h2 id="todaySales">৳0.00</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- Total products -->
+                <div class="summary-card">
+
+                    <div class="card-icon product-icon">
+                        <i class="fa-solid fa-box"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Products</p>
+                        <h2 id="totalProducts">0</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- Low stock -->
+                <div class="summary-card">
+
+                    <div class="card-icon stock-icon">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+
+                    <div>
+                        <p>Low Stock</p>
+                        <h2 id="lowStock">0</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- EMI collected -->
+                <div class="summary-card">
+
+                    <div class="card-icon emi-icon">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                    </div>
+
+                    <div>
+                        <p>EMI Collected</p>
+                        <h2 id="emiCollected">৳0.00</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- EMI due -->
+                <div class="summary-card">
+
+                    <div class="card-icon due-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <p>EMI Due</p>
+                        <h2 id="emiDue">৳0.00</h2>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 LOW STOCK PRODUCTS
+            ====================================== -->
+
+            <section class="table-section">
+
+                <div class="section-header">
+
+                    <h3>Low Stock Products</h3>
+
+                    <a href="stock-management.html">
+                        Manage Stock
+                    </a>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Product Code</th>
+                                <th>Product Name</th>
+                                <th>Available Quantity</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lowStockTable">
+
+                            <tr>
+                                <td colspan="4" class="empty-message">
+                                    Loading...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 RECENT TRANSACTIONS
+            ====================================== -->
+
+            <section class="table-section">
+
+                <div class="section-header">
+
+                    <h3>Recent Transactions</h3>
+
+                    <a href="sales-payments.html">
+                        View All
+                    </a>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Invoice</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Total Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentSalesTable">
+
+                            <tr>
+                                <td colspan="5" class="empty-message">
+                                    Loading...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================
+     JAVASCRIPT FILES
+====================================== -->
+
+<!-- Common API connection -->
+<script src="../../shared/js/api.js"></script>
+
+<!-- Employee dashboard functionality -->
+<script src="../js/dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | Dhaka Electric & Furniture</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/settings.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-couch"></i>
+            <div>
+                <h2>Dhaka Electric</h2>
+                <p>& Furniture</p>
+            </div>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="new-sale.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>New Sale</span>
+            </a>
+
+            <a href="stock-management.html" class="menu-item">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Stock Management</span>
+            </a>
+
+            <a href="sales-payments.html" class="menu-item">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                <span>Sales & Payments</span>
+            </a>
+
+            <a href="employees.html" class="menu-item">
+                <i class="fa-solid fa-users"></i>
+                <span>Employees</span>
+            </a>
+
+            <a href="branches.html" class="menu-item">
+                <i class="fa-solid fa-code-branch"></i>
+                <span>Branches</span>
+            </a>
+
+            <a href="approvals.html" class="menu-item">
+                <i class="fa-solid fa-percent"></i>
+                <span>Approvals</span>
+            </a>
+
+            <a href="reports.html" class="menu-item">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Reports</span>
+            </a>
+
+            <div class="menu-title">ACCOUNT</div>
+
+            <a href="profile.html" class="menu-item">
+                <i class="fa-solid fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="settings.html" class="menu-item active">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <button class="logout-btn" id="logoutBtn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h2>System Settings</h2>
+                <p>Manage discount limits, coupons, and EMI rules.</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="profile-info">
+
+                    <div class="profile-avatar" id="userAvatar">
+                        O
+                    </div>
+
+                    <div>
+                        <h4 id="userName">Owner</h4>
+                        <p id="userRole">Owner</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- SETTINGS CONTENT -->
+
+        <section class="dashboard-section">
+
+            <form id="settingsForm">
+
+                <!-- EMPLOYEE SALE RULES -->
+
+                <div class="settings-card">
+
+                    <div class="sc-header">
+                        <h3>
+                            <i class="fa-solid fa-percent"></i>
+                            Employee Sale Rules
+                        </h3>
+
+                        <p>
+                            Control what discounts and coupons employees can use.
+                        </p>
+                    </div>
+
+                    <div class="sc-body">
+
+                        <div class="form-group">
+
+                            <label for="maxDiscount">
+                                Maximum Discount Percentage (%)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="maxDiscount"
+                                class="form-control"
+                                min="0"
+                                max="100"
+                                step="0.1"
+                                required
+                            >
+
+                            <small class="hint">
+                                Discounts above this limit require Owner approval.
+                            </small>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="allowCoupons">
+                                Allow Coupons in Employee Panel
+                            </label>
+
+                            <select id="allowCoupons" class="form-control">
+                                <option value="yes">
+                                    Yes (Employees can use coupons)
+                                </option>
+
+                                <option value="no">
+                                    No (Coupons turned off)
+                                </option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMI RULES -->
+
+                <div class="settings-card">
+
+                    <div class="sc-header">
+
+                        <h3>
+                            <i class="fa-solid fa-credit-card"></i>
+                            EMI Rules
+                        </h3>
+
+                        <p>
+                            Set interest rates, monthly plans, and EMI restrictions.
+                        </p>
+
+                    </div>
+
+                    <div class="sc-body">
+
+                        <div class="form-group">
+
+                            <label for="emiInterest">
+                                Additional EMI Interest Rate (%)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="emiInterest"
+                                class="form-control"
+                                min="0"
+                                max="100"
+                                step="0.1"
+                                required
+                            >
+
+                            <small class="hint">
+                                Extra percentage added to the total price for EMI.
+                            </small>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="emiTenures">
+                                Fixed EMI Plans (Months)
+                            </label>
+
+                            <input
+                                type="text"
+                                id="emiTenures"
+                                class="form-control"
+                                required
+                                placeholder="3, 6, 9, 12"
+                            >
+
+                            <small class="hint">
+                                Allowed plans: 3, 6, 9, 12 months.
+                            </small>
+
+                        </div>
+
+                        <div class="form-group strict-emi-group">
+
+                            <label for="strictEmiRules">
+                                <input
+                                    type="checkbox"
+                                    id="strictEmiRules"
+                                >
+
+                                <span>
+                                    <b>Strict EMI Mode:</b>
+                                    Automatically block discounts and coupons
+                                    on every EMI sale.
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SAVE BUTTON -->
+
+                <div class="settings-actions">
+
+                    <button type="submit" class="save-btn">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        Save Settings
+                    </button>
+
+                    <span id="saveMsg"></span>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer>
+            © 2026 Dhaka Electric & Furniture Management System
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="../../shared/js/api.js"></script>
+<script src="../../shared/js/profile.js"></script>
+<script src="../js/settings.js"></script>
+
+</body>
+</html>

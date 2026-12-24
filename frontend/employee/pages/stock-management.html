@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stock Management | Dhaka Electric & Furniture</title>
+
+    <!-- Main CSS and employee stock management CSS -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../css/stock-management.css">
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <h2>
+                <i class="fa-solid fa-couch"></i>
+                Dhaka Electric & Furniture
+            </h2>
+
+            <p>Employee Panel</p>
+        </div>
+
+        <!-- Employee navigation menu -->
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+            </a>
+
+            <a href="stock-management.html" class="active">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                Stock Management
+            </a>
+
+            <a href="new-sale.html">
+                <i class="fa-solid fa-cart-plus"></i>
+                New Sale
+            </a>
+
+            <a href="sales-payments.html">
+                <i class="fa-solid fa-money-bill-wave"></i>
+                Sales & Payments
+            </a>
+
+            <a href="reports.html">
+                <i class="fa-solid fa-file-lines"></i>
+                Reports
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+                My Profile
+            </a>
+
+            <a href="#" id="logoutBtn" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content">
+
+        <!-- Top navigation bar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <!-- Mobile sidebar toggle -->
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>Stock Management</h2>
+                    <p>Manage your branch inventory</p>
+                </div>
+
+            </div>
+
+            <!-- Employee name and assigned branch -->
+            <div class="employee-info">
+
+                <div class="employee-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <h4 id="employeeName">Employee</h4>
+                    <p id="employeeRole">Employee</p>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             STOCK PAGE CONTENT
+        ====================================== -->
+
+        <section class="stock-content">
+
+            <!-- Assigned branch information -->
+            <div class="branch-banner">
+
+                <div>
+                    <h3>
+                        <i class="fa-solid fa-store"></i>
+                        Branch Information
+                    </h3>
+
+                    <p id="branchName">Loading branch...</p>
+                </div>
+
+                <span>Employee Access</span>
+
+            </div>
+
+
+            <!-- =====================================
+                 STOCK SUMMARY CARDS
+            ====================================== -->
+
+            <div class="stock-summary">
+
+                <!-- Total products -->
+                <div class="summary-card">
+
+                    <div class="summary-icon total-icon">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Products</p>
+                        <h2 id="totalProducts">0</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- Total stock quantity -->
+                <div class="summary-card">
+
+                    <div class="summary-icon quantity-icon">
+                        <i class="fa-solid fa-cubes"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Stock Quantity</p>
+                        <h2 id="totalQuantity">0</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- Low stock products -->
+                <div class="summary-card">
+
+                    <div class="summary-icon low-icon">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+
+                    <div>
+                        <p>Low Stock</p>
+                        <h2 id="lowStockCount">0</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- Out of stock products -->
+                <div class="summary-card">
+
+                    <div class="summary-icon out-icon">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </div>
+
+                    <div>
+                        <p>Out of Stock</p>
+                        <h2 id="outOfStockCount">0</h2>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 SEARCH AND STOCK ACTIONS
+            ====================================== -->
+
+            <div class="stock-actions">
+
+                <!-- Search product by code or name -->
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by product code or name..."
+                    >
+
+                </div>
+
+
+                <!-- Refresh, Add Product and Add Stock buttons -->
+                <div class="action-buttons">
+
+                    <!-- Refresh stock information -->
+                    <button type="button"
+                        class="refresh-btn"
+                        id="refreshBtn">
+
+                        <i class="fa-solid fa-rotate"></i>
+                        Refresh
+
+                    </button>
+
+
+                    <!-- Open new product form -->
+                    <button type="button"
+                        class="add-stock-btn"
+                        id="addProductBtn">
+
+                        <i class="fa-solid fa-box"></i>
+                        Add Product
+
+                    </button>
+
+
+                    <!-- Open existing product stock form -->
+                    <button type="button"
+                        class="add-stock-btn"
+                        id="addStockBtn">
+
+                        <i class="fa-solid fa-plus"></i>
+                        Add Stock
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 AVAILABLE STOCK TABLE
+            ====================================== -->
+
+            <div class="stock-table-section">
+
+                <div class="section-header">
+                    <h3>Available Stock</h3>
+                    <span id="stockCount">0 Products</span>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Product Code</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Purchase Price</th>
+                                <th>Selling Price</th>
+                                <th>Available Quantity</th>
+                                <th>Low Stock Limit</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="stockTableBody">
+
+                            <tr>
+                                <td colspan="9" class="empty-message">
+                                    Loading stock...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 ADD PRODUCT MODAL
+            ====================================== -->
+
+            <div class="modal" id="addProductModal">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h3>
+                            <i class="fa-solid fa-box"></i>
+                            Add New Product
+                        </h3>
+
+                        <button type="button"
+                            class="close-modal"
+                            id="closeProductModal">
+
+                            &times;
+
+                        </button>
+
+                    </div>
+
+                    <form id="addProductForm">
+
+                        <!-- Product code -->
+                        <div class="form-group">
+
+                            <label for="newProductCode">
+                                Product Code
+                            </label>
+
+                            <input
+                                type="text"
+                                id="newProductCode"
+                                placeholder="Enter unique product code"
+                                maxlength="50"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Product name -->
+                        <div class="form-group">
+
+                            <label for="newProductName">
+                                Product Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="newProductName"
+                                placeholder="Enter product name"
+                                maxlength="150"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Product category -->
+                        <div class="form-group">
+
+                            <label for="newProductCategory">
+                                Category
+                            </label>
+
+                            <select id="newProductCategory" required>
+
+                                <option value="">
+                                    Select Category
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Purchase price -->
+                        <div class="form-group">
+
+                            <label for="newPurchasePrice">
+                                Purchase Price (৳)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="newPurchasePrice"
+                                min="0"
+                                step="0.01"
+                                placeholder="Enter purchase price"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Selling price -->
+                        <div class="form-group">
+
+                            <label for="newSellingPrice">
+                                Selling Price (৳)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="newSellingPrice"
+                                min="0"
+                                step="0.01"
+                                placeholder="Enter selling price"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Product description -->
+                        <div class="form-group">
+
+                            <label for="newProductDescription">
+                                Description (Optional)
+                            </label>
+
+                            <textarea
+                                id="newProductDescription"
+                                rows="3"
+                                placeholder="Enter product description"></textarea>
+
+                        </div>
+
+
+                        <!-- Success or error message -->
+                        <div class="form-message" id="addProductMessage"></div>
+
+
+                        <div class="modal-actions">
+
+                            <button
+                                type="button"
+                                class="cancel-btn"
+                                id="cancelProduct">
+
+                                Cancel
+
+                            </button>
+
+                            <button type="submit" class="save-btn">
+
+                                <i class="fa-solid fa-check"></i>
+                                Save Product
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 ADD STOCK MODAL
+            ====================================== -->
+
+            <div class="modal" id="addStockModal">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h3>
+                            <i class="fa-solid fa-box-open"></i>
+                            Add Stock
+                        </h3>
+
+                        <button type="button"
+                            class="close-modal"
+                            id="closeAddModal">
+
+                            &times;
+
+                        </button>
+
+                    </div>
+
+                    <form id="addStockForm">
+
+                        <!-- Select an existing active product -->
+                        <div class="form-group">
+
+                            <label for="productSelect">
+                                Select Product
+                            </label>
+
+                            <select id="productSelect" required>
+
+                                <option value="">
+                                    Select Product
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Enter the quantity to add -->
+                        <div class="form-group">
+
+                            <label for="addQuantity">
+                                Quantity
+                            </label>
+
+                            <input
+                                type="number"
+                                id="addQuantity"
+                                min="1"
+                                step="1"
+                                placeholder="Enter quantity"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Success or error message -->
+                        <div class="form-message" id="addStockMessage"></div>
+
+
+                        <div class="modal-actions">
+
+                            <button
+                                type="button"
+                                class="cancel-btn"
+                                id="cancelAddStock">
+
+                                Cancel
+
+                            </button>
+
+                            <button type="submit" class="save-btn">
+
+                                <i class="fa-solid fa-check"></i>
+                                Add Stock
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================
+                 UPDATE STOCK MODAL
+            ====================================== -->
+
+            <div class="modal" id="updateStockModal">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h3>
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            Update Stock Quantity
+                        </h3>
+
+                        <button type="button"
+                            class="close-modal"
+                            id="closeUpdateModal">
+
+                            &times;
+
+                        </button>
+
+                    </div>
+
+                    <form id="updateStockForm">
+
+                        <!-- Store selected branch inventory row ID -->
+                        <input type="hidden" id="updateStockId">
+
+
+                        <!-- Selected product name -->
+                        <div class="form-group">
+
+                            <label for="updateProductName">
+                                Product Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="updateProductName"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <!-- Existing stock quantity -->
+                        <div class="form-group">
+
+                            <label for="currentQuantity">
+                                Current Quantity
+                            </label>
+
+                            <input
+                                type="number"
+                                id="currentQuantity"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <!-- New stock quantity -->
+                        <div class="form-group">
+
+                            <label for="newQuantity">
+                                New Quantity
+                            </label>
+
+                            <input
+                                type="number"
+                                id="newQuantity"
+                                min="0"
+                                step="1"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Success or error message -->
+                        <div class="form-message" id="updateStockMessage"></div>
+
+
+                        <div class="modal-actions">
+
+                            <button
+                                type="button"
+                                class="cancel-btn"
+                                id="cancelUpdateStock">
+
+                                Cancel
+
+                            </button>
+
+                            <button type="submit" class="save-btn">
+
+                                <i class="fa-solid fa-check"></i>
+                                Update Quantity
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================
+     JAVASCRIPT FILES
+====================================== -->
+
+<!-- Common API helper -->
+<script src="../../shared/js/api.js"></script>
+
+<!-- Employee stock management functionality -->
+<script src="../js/stock-management.js"></script>
+
+</body>
+</html>

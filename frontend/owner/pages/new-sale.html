@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Sale | Dhaka Electric & Furniture</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/new-sale.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR (same as dashboard) -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-couch"></i>
+            <div>
+                <h2>Dhaka Electric</h2>
+                <p>& Furniture</p>
+            </div>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="sidebar-menu">
+            <a href="dashboard.html" class="menu-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="new-sale.html" class="menu-item active">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>New Sale</span>
+            </a>
+
+            <a href="stock-management.html" class="menu-item">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Stock Management</span>
+            </a>
+
+            <a href="sales-payments.html" class="menu-item">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                <span>Sales & Payments</span>
+            </a>
+
+            <a href="employees.html" class="menu-item">
+                <i class="fa-solid fa-users"></i>
+                <span>Employees</span>
+            </a>
+
+            <a href="branches.html" class="menu-item">
+                <i class="fa-solid fa-code-branch"></i>
+                <span>Branches</span>
+            </a>
+
+            <a href="approvals.html" class="menu-item">
+                <i class="fa-solid fa-percent"></i>
+                <span>Approvals</span>
+            </a>
+
+            <a href="reports.html" class="menu-item">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Reports</span>
+            </a>
+
+            <div class="menu-title">ACCOUNT</div>
+
+            <a href="profile.html" class="menu-item">
+                <i class="fa-solid fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="settings.html" class="menu-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <button class="logout-btn" id="logoutBtn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>New Sale</h2>
+                <p>Pick products, choose a customer and complete the order.</p>
+            </div>
+
+            <div class="topbar-right">
+                <button class="notification-btn" title="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+               <div class="profile-info">
+                   <div class="profile-avatar" id="userAvatar">O</div>
+                   <div>
+                       <h4 id="userName">Loading...</h4>
+                       <p id="userRole">Loading...</p>
+                    </div>
+             </div>
+            </div>
+        </header>
+
+        <!-- BRANCH BAR -->
+        <section class="branch-bar">
+            <div class="branch-bar-left">
+                <i class="fa-solid fa-building"></i>
+                <div>
+                    <strong>Selling from branch</strong>
+                    <span>Every sale is recorded under this branch</span>
+                </div>
+            </div>
+            <select id="branchSelect"></select>
+        </section>
+
+        <!-- QUICK STATS -->
+        <section class="sale-stats">
+            <div class="sale-stat blue">
+                <i class="fa-solid fa-box"></i>
+                <div><strong id="statProducts">0</strong><span>Products available</span></div>
+            </div>
+            <div class="sale-stat green">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <div><strong id="statCart">0</strong><span>Items in cart</span></div>
+            </div>
+            <div class="sale-stat orange">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div><strong id="statLow">0</strong><span>Low stock</span></div>
+            </div>
+            <div class="sale-stat purple">
+                <i class="fa-solid fa-receipt"></i>
+                <div><strong id="statSales">0</strong><span>Sales today</span></div>
+            </div>
+        </section>
+
+        <div class="sale-layout">
+
+            <!-- LEFT: PRODUCTS -->
+            <section class="panel products-panel">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="productSearch"
+                           placeholder="Search by product name, SKU or category">
+                </div>
+
+                <div class="chip-row" id="categoryChips"></div>
+
+                <div class="product-list" id="productList"></div>
+            </section>
+
+            <!-- RIGHT: ORDER -->
+            <aside class="panel order-panel">
+                <div class="order-head">
+                    <h3><i class="fa-solid fa-bag-shopping"></i> Current Sale</h3>
+                    <button type="button" class="clear-btn" id="clearCart">Clear</button>
+                </div>
+
+                <div class="order-body">
+
+                    <div class="field">
+                        <div class="field-row">
+                            <label for="customerSearch">Customer</label>
+                            <button type="button" class="link-btn" id="newCustomerBtn">
+                                <i class="fa-solid fa-user-plus"></i> New customer
+                            </button>
+                        </div>
+
+                        <!-- search box (shown until a customer is picked) -->
+                        <div class="customer-search" id="customerSearchBox">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="customerSearch" autocomplete="off"
+                                   placeholder="Search customer by name or phone number">
+                            <div class="customer-results hidden" id="customerResults"></div>
+                        </div>
+
+                        <!-- customer details (shown after a customer is picked) -->
+                        <div class="customer-card hidden" id="customerCard"></div>
+                    </div>
+
+                    <div class="field">
+                        <label>Cart items (<span id="cartCount">0</span>)</label>
+                        <div class="cart" id="cartItems"></div>
+                    </div>
+
+                    <div class="field">
+                        <label for="couponInput">Coupon code</label>
+                        <div class="inline-group">
+                            <input type="text" id="couponInput" placeholder="Enter coupon code">
+                            <button type="button" class="ghost-btn" id="applyCoupon">Apply</button>
+                        </div>
+                        <small id="couponMsg" class="hint"></small>
+                    </div>
+
+                    <div class="field">
+                        <label for="extraDiscount">Additional discount (%)</label>
+                        <input type="number" id="extraDiscount" min="0" max="100" value="0">
+                        <small id="approvalMsg" class="hint warn hidden">
+                            <i class="fa-solid fa-circle-info"></i>
+                            Discounts above 10% need owner approval.
+                        </small>
+                    </div>
+
+                    <div class="totals">
+                        <div class="t-row"><span>Subtotal</span><b id="subTotal">৳ 0</b></div>
+                        <div class="t-row save"><span>Coupon discount</span><b id="couponAmt">- ৳ 0</b></div>
+                        <div class="t-row save"><span>Additional discount</span><b id="extraAmt">- ৳ 0</b></div>
+                        <div class="final-total">
+                            <span>Final total</span>
+                            <strong id="finalTotal">৳ 0</strong>
+                        </div>
+                    </div>
+
+                    <div class="pay-tabs">
+                        <button type="button" class="pay-tab active" data-mode="cash">
+                            <i class="fa-solid fa-money-bill-wave"></i> Cash payment
+                        </button>
+                        <button type="button" class="pay-tab" data-mode="emi">
+                            <i class="fa-solid fa-calendar-check"></i> EMI plan
+                        </button>
+                    </div>
+
+                    <div class="field">
+                        <label for="paidNow" id="paidLabel">Amount received (full payment)</label>
+                        <input type="number" id="paidNow" min="0" readonly>
+                        <small id="paidHint" class="hint">The full amount is recorded as paid.</small>
+                    </div>
+
+                    <div id="emiBox" class="emi-box hidden">
+                        <div class="two-col">
+                            <div class="field">
+                                <label for="emiMonths">Months</label>
+                                <select id="emiMonths">
+                                    <option value="3">3 months</option>
+                                    <option value="6" selected>6 months</option>
+                                    <option value="9">9 months</option>
+                                    <option value="12">12 months</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="emiRate">Interest (%)</label>
+                                <input type="number" id="emiRate" min="0" value="0">
+                            </div>
+                        </div>
+                        <div class="emi-result">
+                            <span>Monthly installment</span>
+                            <strong id="emiMonthly">৳ 0</strong>
+                        </div>
+                    </div>
+
+                    <div class="due-row">
+                        <span>Balance due</span><b id="dueAmt">৳ 0</b>
+                    </div>
+
+                    <p id="saleMsg" class="sale-msg"></p>
+
+                    <button type="button" class="complete-btn" id="completeSale" disabled>
+                        <i class="fa-solid fa-file-invoice"></i> Complete sale & generate invoice
+                    </button>
+                </div>
+            </aside>
+        </div>
+
+        <footer>© 2026 Dhaka Electric & Furniture Management System</footer>
+    </main>
+</div>
+
+
+<!-- NEW CUSTOMER MODAL -->
+<div class="modal hidden" id="customerModal">
+    <div class="modal-box">
+        <h3>Add new customer</h3>
+        <div class="field"><label for="cName">Full name</label>
+            <input type="text" id="cName" placeholder="e.g. Rahim Uddin"></div>
+        <div class="field"><label for="cPhone">Phone</label>
+            <input type="text" id="cPhone" placeholder="01XXXXXXXXX"></div>
+        <div class="field"><label for="cAddress">Address</label>
+            <input type="text" id="cAddress" placeholder="House, road, area"></div>
+        <p id="cMsg" class="sale-msg"></p>
+        <div class="modal-actions">
+            <button type="button" class="ghost-btn" id="cCancel">Cancel</button>
+            <button type="button" class="primary-btn" id="cSave">Save customer</button>
+        </div>
+    </div>
+</div>
+
+<!-- INVOICE MODAL -->
+<div class="modal hidden" id="invoiceModal">
+    <div class="modal-box invoice-box">
+        <div class="invoice-print" id="invoicePrint"></div>
+        <div class="modal-actions">
+            <button type="button" class="ghost-btn" id="invoiceClose">Start new sale</button>
+            <button type="button" class="primary-btn" id="invoicePrintBtn">
+                <i class="fa-solid fa-print"></i> Print invoice
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="../../shared/js/api.js"></script>
+<script src="../../shared/js/profile.js"></script>
+<script src="../js/new-sale.js"></script>
+</body>
+</html>

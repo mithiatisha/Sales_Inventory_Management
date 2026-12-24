@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dhaka Electric & Furniture</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE -->
+    <section id="loginPage" class="login-page">
+
+        <div class="login-left">
+
+            <div class="brand">
+                <div class="brand-icon">DEF</div>
+
+                <h2>
+                    Dhaka Electric<br>
+                    & Furniture
+                </h2>
+            </div>
+
+            <div class="welcome-text">
+
+                <p class="small-title">WELCOME TO OUR SYSTEM</p>
+
+                <h1>
+                    Manage Your Business<br>
+                    Smarter & Easier.
+                </h1>
+
+                <p>
+                    A complete management solution for sales,
+                    inventory, employees and branches.
+                </p>
+
+            </div>
+
+            <p class="copyright">
+                © 2026 Dhaka Electric & Furniture
+            </p>
+
+        </div>
+
+
+        <div class="login-right">
+
+            <div class="login-box">
+
+                <h2>Welcome Back!</h2>
+
+                <p class="subtitle">
+                    Please login to your account.
+                </p>
+
+
+                <!-- ROLE SELECTION -->
+                <div class="role-selection">
+
+                    <button
+                        type="button"
+                        id="ownerTab"
+                        class="role-btn active"
+                        onclick="selectRole('owner')">
+
+                        Owner Login
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="employeeTab"
+                        class="role-btn"
+                        onclick="selectRole('employee')">
+
+                        Employee Login
+
+                    </button>
+
+                </div>
+
+
+                <!-- LOGIN FORM -->
+                <form id="loginForm">
+
+                    <!-- OWNER EMAIL / EMPLOYEE NAME -->
+                    <label id="emailLabel">
+                        Owner Email
+                    </label>
+
+                    <input
+                        type="text"
+                        id="email"
+                        placeholder="Enter owner email"
+                        required
+                    >
+
+
+                    <!-- EMPLOYEE ID -->
+                    <div id="employeeIdGroup" class="hidden">
+
+                        <label>Employee ID</label>
+
+                        <input
+                            type="text"
+                            id="employeeId"
+                            placeholder="Enter employee ID"
+                        >
+
+                    </div>
+
+
+                    <!-- BRANCH NAME -->
+                    <div id="employeeBranchGroup" class="hidden">
+
+                        <label>Branch Name</label>
+
+                        <input
+                            type="text"
+                            id="employeeBranch"
+                            placeholder="Enter your branch name"
+                        >
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+                    <label>Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter password"
+                        required
+                    >
+
+
+                    <!-- REMEMBER ME -->
+                    <div class="login-options">
+
+                        <label class="remember">
+
+                            <input
+                                type="checkbox"
+                                id="remember"
+                            >
+
+                            Remember me
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+                    <button type="submit" class="login-submit">
+                        Login to Dashboard
+                    </button>
+
+                    <p id="message"></p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="shared/js/api.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

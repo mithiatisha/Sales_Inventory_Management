@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Dhaka Electric & Furniture</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/profile.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- =================================
+         SIDEBAR
+    ================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-couch"></i>
+            <div>
+                <h2>Dhaka Electric</h2>
+                <p>& Furniture</p>
+            </div>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="new-sale.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>New Sale</span>
+            </a>
+
+            <a href="stock-management.html" class="menu-item">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Stock Management</span>
+            </a>
+
+            <a href="sales-payments.html" class="menu-item">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                <span>Sales & Payments</span>
+            </a>
+
+            <a href="employees.html" class="menu-item">
+                <i class="fa-solid fa-users"></i>
+                <span>Employees</span>
+            </a>
+
+            <a href="branches.html" class="menu-item">
+                <i class="fa-solid fa-code-branch"></i>
+                <span>Branches</span>
+            </a>
+
+            <a href="approvals.html" class="menu-item">
+                <i class="fa-solid fa-percent"></i>
+                <span>Approvals</span>
+            </a>
+
+            <a href="reports.html" class="menu-item">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Reports</span>
+            </a>
+
+            <div class="menu-title">ACCOUNT</div>
+
+            <a href="profile.html" class="menu-item active">
+                <i class="fa-solid fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="settings.html" class="menu-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <button class="logout-btn" id="logoutBtn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+
+    </aside>
+
+
+    <!-- =================================
+         MAIN CONTENT
+    ================================== -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h2>My Profile</h2>
+                <p>Manage your account information and security.</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="profile-info">
+
+                    <div class="profile-avatar" id="userAvatar">
+                        O
+                    </div>
+
+                    <div>
+                        <h4 id="userName">Owner</h4>
+                        <p id="userRole">Owner</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================
+             PROFILE CARD
+        ================================== -->
+
+        <section class="profile-card">
+
+            <div class="card-heading">
+
+                <div>
+                    <h2>Personal Information</h2>
+                    <p>Update your personal account details.</p>
+                </div>
+
+                <i class="fa-solid fa-user-pen"></i>
+
+            </div>
+
+
+            <form id="profileForm">
+
+                <div class="form-grid">
+
+                    <!-- FULL NAME -->
+
+                    <div class="form-group">
+
+                        <label for="profileName">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="profileName"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="profileEmail">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="profileEmail"
+                            placeholder="Enter your email address"
+                            required
+                        >
+
+                        <small id="emailHelp">
+                            You can update your email address.
+                        </small>
+
+                    </div>
+
+
+                    <!-- PHONE -->
+
+                    <div class="form-group">
+
+                        <label for="profilePhone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="profilePhone"
+                            placeholder="Enter your phone number"
+                        >
+
+                    </div>
+
+
+                    <!-- ROLE -->
+
+                    <div class="form-group">
+
+                        <label for="profileRoleField">
+                            Account Role
+                        </label>
+
+                        <input
+                            type="text"
+                            id="profileRoleField"
+                            value="Owner"
+                            readonly
+                        >
+
+                    </div>
+
+
+                    <!-- NEW PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label for="profilePassword">
+                            New Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="profilePassword"
+                            placeholder="Leave blank to keep current password"
+                            minlength="8"
+                            autocomplete="new-password"
+                        >
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label for="confirmPassword">
+                            Confirm New Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm your new password"
+                            minlength="8"
+                            autocomplete="new-password"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD NOTE -->
+
+                <p class="form-note">
+                    Password must contain at least 8 characters.
+                    Leave both password fields blank if you do not want
+                    to change your current password.
+                </p>
+
+
+                <!-- SAVE BUTTON -->
+
+                <button type="submit" class="primary-btn">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Profile
+
+                </button>
+
+
+                <!-- MESSAGE -->
+
+                <p id="profileMessage" class="message"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            © 2026 Dhaka Electric & Furniture Management System
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- =================================
+     JAVASCRIPT
+================================== -->
+
+<script src="../../shared/js/api.js"></script>
+<script src="../../shared/js/profile.js"></script>
+<script src="../js/profile.js"></script>
+
+</body>
+
+</html>

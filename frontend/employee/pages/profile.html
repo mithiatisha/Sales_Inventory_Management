@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Dhaka Electric & Furniture</title>
+
+    <!-- Common and Dashboard CSS -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <!-- Profile CSS -->
+    <link rel="stylesheet" href="../css/profile.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <!-- Company Name -->
+            <div class="sidebar-header">
+                <h2>
+                    <i class="fa-solid fa-couch"></i>
+                    Dhaka Electric & Furniture
+                </h2>
+
+                <p>Employee Panel</p>
+            </div>
+
+
+            <!-- Navigation Menu -->
+            <nav class="sidebar-menu">
+
+                <a href="dashboard.html">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Dashboard
+                </a>
+
+                <a href="stock-management.html">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    Stock Management
+                </a>
+
+                <a href="new-sale.html">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    New Sale
+                </a>
+
+                <a href="sales-payments.html">
+                    <i class="fa-solid fa-money-bill-wave"></i>
+                    Sales & Payments
+                </a>
+
+                <a href="reports.html">
+                    <i class="fa-solid fa-file-lines"></i>
+                    Reports
+                </a>
+
+                <!-- Active Page -->
+                <a href="profile.html" class="active">
+                    <i class="fa-solid fa-user"></i>
+                    My Profile
+                </a>
+
+                <!-- Logout -->
+                <a href="#" id="logoutBtn" class="logout-link">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+            
+
+                <div>
+                    <h2>My Profile</h2>
+                    <p>View your personal information</p>
+                </div>
+
+            </header>
+
+
+            <!-- =====================================
+                 PROFILE SECTION
+            ====================================== -->
+
+            <section class="profile-container">
+
+                <div class="profile-card">
+
+                    <!-- Profile Header -->
+                    <div class="profile-heading">
+
+                        <div class="profile-avatar" id="profileAvatar">
+                            E
+                        </div>
+
+                        <div class="profile-heading-info">
+
+                            <h2 id="employeeName">
+                                Loading...
+                            </h2>
+
+                            <p id="employeeRole">
+                                Employee
+                            </p>
+
+                            <span class="profile-view-label">
+                                <i class="fa-solid fa-eye"></i>
+                                View Only
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <!-- Personal Information -->
+                    <div class="profile-information">
+
+                        <h3>
+                            <i class="fa-solid fa-user-circle"></i>
+                            Personal Information
+                        </h3>
+
+
+                        <!-- Loading -->
+                        <div class="profile-loading" id="profileLoading">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            Loading profile information...
+                        </div>
+
+
+                        <!-- Employee Details -->
+                        <div class="profile-grid" id="profileDetails"
+                            style="display: none;">
+
+                            <div class="profile-field">
+                                <label>
+                                    <i class="fa-solid fa-user"></i>
+                                    Employee Name
+                                </label>
+                                <p id="name">-</p>
+                            </div>
+
+
+                            <div class="profile-field">
+                                <label>
+                                    <i class="fa-solid fa-id-card"></i>
+                                    Employee Code
+                                </label>
+                                <p id="employeeCode">-</p>
+                            </div>
+
+
+                            <div class="profile-field">
+                                <label>
+                                    <i class="fa-solid fa-phone"></i>
+                                    Phone Number
+                                </label>
+                                <p id="phone">-</p>
+                            </div>
+
+
+                            <div class="profile-field">
+                                <label>
+                                    <i class="fa-solid fa-building"></i>
+                                    Assigned Branch
+                                </label>
+                                <p id="branch">-</p>
+                            </div>
+
+
+                            <div class="profile-field">
+                                <label>
+                                    <i class="fa-solid fa-user-tag"></i>
+                                    Role
+                                </label>
+                                <p id="role">Employee</p>
+                            </div>
+
+
+                            <div class="profile-field">
+                                <label>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    Account Status
+                                </label>
+                                <p id="status">-</p>
+                            </div>
+
+
+                            <div class="profile-field">
+                                <label>
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                    Joining Date
+                                </label>
+                                <p id="joiningDate">-</p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Error Message -->
+                        <div class="profile-message profile-error"
+                            id="profileError">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="../../shared/js/api.js"></script>
+    <script src="../js/profile.js"></script>
+
+</body>
+</html>

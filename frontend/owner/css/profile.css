@@ -1,0 +1,192 @@
+
+/* =================================
+   1. GLOBAL SETTINGS
+================================= */
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fa;
+    color: #263445;
+}
+
+/* =================================
+   2. MAIN CONTENT
+   Sidebar and Navbar styling comes
+   from dashboard.css
+================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+}
+
+/* =================================
+   3. PROFILE CARD
+================================= */
+
+.profile-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #edf0f4;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+}
+
+.card-heading h2 {
+    font-size: 19px;
+    color: #172b46;
+}
+
+.card-heading p {
+    font-size: 13px;
+    color: #8491a1;
+    margin-top: 6px;
+}
+
+.card-heading > i {
+    font-size: 25px;
+    color: #d97706;
+}
+
+/* =================================
+   4. FORMS
+================================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #34445a;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce2e9;
+    border-radius: 7px;
+    outline: none;
+    font-size: 13px;
+    color: #263445;
+    background: white;
+}
+
+.form-group input:focus {
+    border-color: #d97706;
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.08);
+}
+
+.form-group input[readonly] {
+    background: #f1f3f6;
+    cursor: not-allowed;
+}
+
+.form-group small {
+    color: #8793a2;
+    font-size: 11px;
+}
+
+.form-note {
+    font-size: 12px;
+    color: #8491a1;
+    margin: 17px 0;
+}
+
+/* =================================
+   5. BUTTONS
+================================= */
+
+.primary-btn {
+    border: none;
+    border-radius: 7px;
+    background: #d97706;
+    color: white;
+    padding: 12px 18px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.primary-btn:hover {
+    background: #b85f00;
+}
+
+.primary-btn i {
+    margin-right: 7px;
+}
+
+/* =================================
+   6. MESSAGES
+================================= */
+
+.message {
+    font-size: 13px;
+    margin-top: 12px;
+    font-weight: bold;
+    min-height: 16px;
+}
+
+/* =================================
+   7. FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    color: #8995a4;
+    font-size: 12px;
+    padding: 25px 0 5px;
+}
+
+/* =================================
+   8. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
+
+    .main-content {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        padding: 18px;
+    }
+
+}

@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Reports | Dhaka Electric & Furniture</title>
+
+    <!-- Dashboard and Reports CSS -->
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/reports.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <h2>
+                <i class="fa-solid fa-couch"></i>
+                Dhaka Electric
+            </h2>
+            <p>Employee Panel</p>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+            </a>
+
+            <a href="stock-management.html">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                Stock Management
+            </a>
+
+            <a href="new-sale.html">
+                <i class="fa-solid fa-cart-plus"></i>
+                New Sale
+            </a>
+
+            <a href="sales-payments.html">
+                <i class="fa-solid fa-money-bill-wave"></i>
+                Sales & Payments
+            </a>
+
+            <a href="reports.html" class="active">
+                <i class="fa-solid fa-file-lines"></i>
+                Reports
+            </a>
+
+            <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+                My Profile
+            </a>
+
+            <a href="#" id="logoutBtn" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button type="button" class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <h2>Employee Reports</h2>
+                    <p>View your assigned branch reports</p>
+                </div>
+
+            </div>
+
+            <div class="employee-info">
+
+                <div class="employee-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <h4 id="topEmployeeName">Employee</h4>
+                    <p id="employeeRole">Employee</p>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- REPORT CONTENT -->
+        <section class="dashboard-content">
+
+            <!-- BRANCH INFORMATION -->
+            <div class="branch-banner">
+
+                <div>
+                    <h3>
+                        <i class="fa-solid fa-store"></i>
+                        Branch Information
+                    </h3>
+
+                    <p id="branchName">Loading branch...</p>
+                </div>
+
+                <span>Employee Access</span>
+
+            </div>
+
+            <!-- DATE FILTER -->
+            <section class="report-filter-section">
+
+                <div class="section-header">
+
+                    <h3>
+                        <i class="fa-solid fa-filter"></i>
+                        Report Filters
+                    </h3>
+
+                    <button type="button" id="refreshBtn" class="report-btn">
+                        <i class="fa-solid fa-rotate"></i>
+                        Refresh
+                    </button>
+
+                </div>
+
+                <div class="report-filter-grid">
+
+                    <div class="report-form-group">
+                        <label for="startDate">Start Date</label>
+                        <input type="date" id="startDate">
+                    </div>
+
+                    <div class="report-form-group">
+                        <label for="endDate">End Date</label>
+                        <input type="date" id="endDate">
+                    </div>
+
+                    <div class="report-form-group">
+                        <button type="button" id="applyFilterBtn"
+                            class="report-btn primary">
+                            Apply Filter
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- SUMMARY CARDS -->
+            <div class="summary-grid report-summary-grid">
+
+                <div class="summary-card">
+
+                    <div class="card-icon sales-icon">
+                        <i class="fa-solid fa-sack-dollar"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Sales</p>
+                        <h2 id="totalSales">৳0.00</h2>
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="card-icon today-icon">
+                        <i class="fa-solid fa-money-bill-transfer"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Received</p>
+                        <h2 id="totalReceived">৳0.00</h2>
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="card-icon due-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Due</p>
+                        <h2 id="totalDue">৳0.00</h2>
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="card-icon emi-icon">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                    </div>
+
+                    <div>
+                        <p>EMI Outstanding</p>
+                        <h2 id="emiOutstanding">৳0.00</h2>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ALL REPORTS -->
+            <section class="table-section report-table-section">
+
+                <div class="section-header">
+
+                    <div>
+                        <h3>
+                            <i class="fa-solid fa-file-lines"></i>
+                            All Branch Reports
+                        </h3>
+
+                        <p>Reports for your assigned branch only</p>
+                    </div>
+
+                    <button type="button" id="printBtn" class="report-btn">
+                        <i class="fa-solid fa-print"></i>
+                        Print
+                    </button>
+
+                </div>
+
+                <!-- REPORT TABS -->
+                <div class="report-tabs" id="reportTabs">
+
+                    <button type="button" class="report-tab active"
+                        data-report="sales">
+                        Sales
+                    </button>
+
+                    <button type="button" class="report-tab"
+                        data-report="payments">
+                        Payments
+                    </button>
+
+                    <button type="button" class="report-tab"
+                        data-report="emi">
+                        EMI Due
+                    </button>
+
+                    <button type="button" class="report-tab"
+                        data-report="daily">
+                        Daily Transactions
+                    </button>
+
+                    <button type="button" class="report-tab"
+                        data-report="stock">
+                        Stock
+                    </button>
+
+                
+
+                    <button type="button" class="report-tab"
+                        data-report="profit">
+                        Profit & Loss
+                    </button>
+
+                </div>
+
+                <!-- SEARCH -->
+                <div class="report-search">
+
+                    <label for="tableSearch" class="sr-only">
+                        Search Reports
+                    </label>
+
+                    <input type="search"
+                        id="tableSearch"
+                        placeholder="Search report...">
+
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-responsive">
+
+                    <div id="reportLoading" class="empty-message">
+                        Loading report...
+                    </div>
+
+                    <div id="reportError" class="report-error hidden"></div>
+
+                    <table id="reportTable">
+
+                        <thead id="reportTableHead"></thead>
+
+                        <tbody id="reportTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- REPORT FOOTER -->
+                <div class="report-footer">
+                    <span id="recordCount">0 records</span>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- COMMON API JS -->
+<script src="../../shared/js/api.js"></script>
+
+<!-- REPORT JS -->
+<script src="../js/reports.js"></script>
+
+</body>
+</html>

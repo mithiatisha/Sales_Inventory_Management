@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Owner Dashboard | Dhaka Electric & Furniture</title>
+
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-couch"></i>
+            <div>
+                <h2>Dhaka Electric</h2>
+                <p>& Furniture</p>
+            </div>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="menu-item active">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="new-sale.html" class="menu-item">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>New Sale</span>
+            </a>
+
+            <a href="stock-management.html" class="menu-item">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Stock Management</span>
+            </a>
+
+            <a href="sales-payments.html" class="menu-item">
+                <i class="fa-solid fa-money-bill-transfer"></i>
+                <span>Sales & Payments</span>
+            </a>
+
+            <a href="employees.html" class="menu-item">
+                <i class="fa-solid fa-users"></i>
+                <span>Employees</span>
+            </a>
+
+            <a href="branches.html" class="menu-item">
+                <i class="fa-solid fa-code-branch"></i>
+                <span>Branches</span>
+            </a>
+
+            <a href="approvals.html" class="menu-item">
+                <i class="fa-solid fa-percent"></i>
+                <span>Approvals</span>
+            </a>
+
+            <a href="reports.html" class="menu-item">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Reports</span>
+            </a>
+
+            <div class="menu-title">ACCOUNT</div>
+
+            <a href="profile.html" class="menu-item">
+                <i class="fa-solid fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="settings.html" class="menu-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <button class="logout-btn" id="logoutBtn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+        </button>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h2>Owner Dashboard</h2>
+                <p>Welcome back! Here's your business overview.</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification-btn" title="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <div class="profile-info">
+
+                    <div class="profile-avatar" id="dashboardOwnerAvatar">O</div>
+
+                    <div>
+                        <h4 id="dashboardOwnerName">Owner</h4>
+                        <p id="dashboardOwnerRole">Administrator</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="summary-section">
+
+            <div class="summary-card sales-card">
+                <div class="card-info">
+                    <p>Total Sales</p>
+                    <h2 id="totalSales">৳ 0.00</h2>
+                    <span id="totalSalesCount">All branches</span>
+                </div>
+                <div class="card-icon">
+                    <i class="fa-solid fa-sack-dollar"></i>
+                </div>
+            </div>
+
+            <div class="summary-card products-card">
+                <div class="card-info">
+                    <p>Total Products</p>
+                    <h2 id="totalProducts">0</h2>
+                    <span>Registered products</span>
+                </div>
+                <div class="card-icon">
+                    <i class="fa-solid fa-box"></i>
+                </div>
+            </div>
+
+            <div class="summary-card employees-card">
+                <div class="card-info">
+                    <p>Total Employees</p>
+                    <h2 id="totalEmployees">0</h2>
+                    <span>Registered employees</span>
+                </div>
+                <div class="card-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+            </div>
+
+            <div class="summary-card approval-card">
+                <div class="card-info">
+                    <p>Pending Approvals</p>
+                    <h2 id="pendingApprovals">—</h2>
+                    <span>Approval data unavailable</span>
+                </div>
+                <div class="card-icon">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Sales Performance</h2>
+                    <p>Branch-wise sales overview</p>
+                </div>
+            </div>
+
+            <div class="branch-grid" id="branchSalesContainer">
+                <div class="empty-state">
+                    <i class="fa-solid fa-chart-column"></i>
+                    <h3>Loading Branch Sales...</h3>
+                    <p>Branch information will appear here.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>EMI & Payment Overview</h2>
+                    <p>Installment and payment summary</p>
+                </div>
+            </div>
+
+            <div class="emi-grid">
+
+                <div class="emi-card">
+                    <p>EMI Outstanding</p>
+                    <h2 id="emiOutstanding">৳ 0.00</h2>
+                    <span>Remaining customer balance</span>
+                </div>
+
+                <div class="emi-card">
+                    <p>EMI Received</p>
+                    <h2 id="emiReceived">৳ 0.00</h2>
+                    <span>Total installment payments</span>
+                </div>
+
+                <div class="emi-card">
+                    <p>Pending Installments</p>
+                    <h2 id="pendingInstallments">0</h2>
+                    <span>Unpaid installments</span>
+                </div>
+
+                <div class="emi-card">
+                    <p>Upcoming Installments</p>
+                    <h2 id="upcomingInstallments">—</h2>
+                    <span>Data not available yet</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Transactions</h2>
+                    <p>Latest sales and payment activities</p>
+                </div>
+
+                <a href="sales-payments.html">View All</a>
+            </div>
+
+            <div id="recentTransactionsContainer">
+                <div class="empty-state">
+                    <i class="fa-solid fa-receipt"></i>
+                    <h3>Loading Transactions...</h3>
+                    <p>Recent sales will appear here.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="bottom-grid">
+
+            <div class="dashboard-section stock-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Stock Overview</h2>
+                        <p>Current inventory status</p>
+                    </div>
+
+                    <a href="stock-management.html">View Stock</a>
+                </div>
+
+                <div id="stockOverviewContainer" class="stock-empty">
+                    <i class="fa-solid fa-box-open"></i>
+                    <h3>Loading Stock Data...</h3>
+                    <p>Inventory information will appear here.</p>
+                </div>
+
+            </div>
+
+            <div class="dashboard-section alerts-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Alerts & Notifications</h2>
+                        <p>Important system updates</p>
+                    </div>
+                </div>
+
+                <div id="alertsContainer" class="alert-empty">
+                    <i class="fa-regular fa-bell-slash"></i>
+                    <h3>Loading Alerts...</h3>
+                    <p>System alerts will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 Dhaka Electric & Furniture Management System
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../../shared/js/api.js"></script>
+<script src="../js/dashboard.js"></script>
+
+</body>
+</html>

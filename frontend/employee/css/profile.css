@@ -1,0 +1,200 @@
+
+/* ============================================
+   EMPLOYEE PROFILE
+   Dashboard sidebar theme is reused
+============================================ */
+
+.profile-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+
+/* Profile Card */
+
+.profile-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Profile Header */
+
+.profile-heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.profile-avatar {
+    width: 70px;
+    height: 70px;
+    min-width: 70px;
+    border-radius: 50%;
+    background: #e8efff;
+    color: #2456b3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.profile-heading-info h2 {
+    margin: 0 0 6px;
+    color: #222;
+    font-size: 23px;
+}
+
+.profile-heading-info p {
+    margin: 0 0 9px;
+    color: #777;
+    font-size: 14px;
+}
+
+.profile-view-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    background: #eef3ff;
+    color: #2456b3;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* Divider */
+
+.profile-card hr {
+    border: none;
+    border-top: 1px solid #eeeeee;
+    margin: 22px 0;
+}
+
+
+/* Information Heading */
+
+.profile-information h3 {
+    color: #333;
+    font-size: 19px;
+    margin-bottom: 22px;
+}
+
+.profile-information h3 i {
+    margin-right: 7px;
+}
+
+
+/* Profile Grid */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+/* Individual Information Field */
+
+.profile-field {
+    padding: 18px;
+    background: #f7f8fa;
+    border: 1px solid #eeeeee;
+    border-radius: 9px;
+    transition: 0.2s ease;
+}
+
+.profile-field:hover {
+    border-color: #d6e0f5;
+}
+
+.profile-field label {
+    display: block;
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.profile-field label i {
+    margin-right: 6px;
+    color: #667085;
+}
+
+.profile-field p {
+    margin: 0;
+    color: #222;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* Loading */
+
+.profile-loading {
+    text-align: center;
+    padding: 35px 15px;
+    color: #666;
+    font-size: 14px;
+}
+
+.profile-loading i {
+    margin-right: 7px;
+}
+
+
+/* Error */
+
+.profile-message {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 7px;
+    display: none;
+}
+
+.profile-error {
+    background: #ffe8e8;
+    color: #c62828;
+    font-size: 14px;
+}
+
+
+/* ============================================
+   RESPONSIVE DESIGN
+============================================ */
+
+@media (max-width: 768px) {
+
+    .profile-container {
+        padding: 15px;
+        margin: 15px auto;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .profile-heading-info h2 {
+        font-size: 19px;
+    }
+
+    .profile-avatar {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        font-size: 24px;
+    }
+
+}
